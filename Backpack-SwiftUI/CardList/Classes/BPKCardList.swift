@@ -72,6 +72,8 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
     }
 
     /// Adds optional, full-width controls below the section header, even when the list is empty.
+    /// The content is edge to edge so scrolling controls aren't clipped. Supply your own horizontal inset,
+    /// e.g. `.contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)` for a chip rail.
     /// - Parameter content: Content such as a single-select chip group. Absent by default.
     /// - Returns: A card list with the supplied controls content.
     public func controlsContent<ControlsContent: View>(@ViewBuilder _ content: () -> ControlsContent) -> Self {
@@ -173,7 +175,6 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
                     if let controlsContentView {
                         controlsContentView
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, .base)
                     }
                     if elements.isEmpty {
                         if let emptyContentView {

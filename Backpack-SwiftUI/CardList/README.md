@@ -303,6 +303,10 @@ BPKCardList(
 
 Use `.controlsContent { ... }` to insert full-width content below the section header,
 for example `BPKSingleSelectChipGroup`. It remains visible when `elements` is empty.
+The controls are laid out edge to edge, so a scrolling chip rail can scroll to the
+screen edges. You supply the horizontal inset: use
+`.contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)` for scrolling
+content, or `.padding(.horizontal, .base)` for anything else.
 Use `.emptyContent { ... }` to display content when there are no elements.
 Footer and expansion controls are hidden in this state; section-header actions
 remain visible. Both modifiers are independently optional and absent by default,
@@ -334,6 +338,7 @@ BPKCardList(
         selectedIndex: $selectedIndex,
         onItemClick: selectCategory
     )
+    .contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)
 }
 .emptyContent {
     BPKButton("Find a destination", action: startSearch)

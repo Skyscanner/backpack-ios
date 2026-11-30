@@ -234,6 +234,41 @@ class BPKCardListViewTests: XCTestCase {
         )
     }
 
+    func testCardListControlsChipRailScrollsEdgeToEdge() {
+        let chips: [BPKSingleSelectChipGroup.ChipItem] = [
+            "All", "Flights", "Hotels", "Car hire", "Saved", "Recent", "Upcoming"
+        ].map { .init(text: $0) }
+
+        func chipRail() -> some View {
+            BPKSingleSelectChipGroup(chips: chips, selectedIndex: .constant(0), onItemClick: { _ in })
+        }
+
+        func cardList(scrolledToEnd: Bool) -> some View {
+            BPKCardList(
+                title: "Destinations",
+                description: nil,
+                layout: .stack(),
+                elements: Array(TestLocation.placeholders.prefix(1))
+            ) { location in
+                BPKText(location.name)
+            }
+            .controlsContent {
+                chipRail()
+                    .contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)
+            }
+            .defaultScrollAnchor(scrolledToEnd ? .trailing : .leading)
+        }
+
+        assertSnapshot(
+            VStack(alignment: .leading, spacing: .lg) {
+                cardList(scrolledToEnd: false)
+                cardList(scrolledToEnd: true)
+            }
+            .background(.surfaceHighlightColor)
+            .frame(width: 375)
+        )
+    }
+
     private func adaptiveList(count: Int, expanded: Bool) -> some View {
         BPKCardList(
             title: "Destinations",
@@ -261,6 +296,7 @@ class BPKCardListViewTests: XCTestCase {
                 selectedIndex: .constant(0),
                 onItemClick: { _ in }
             )
+            .contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)
         }
         .emptyContent {
             BPKButton("Find a destination", action: {})

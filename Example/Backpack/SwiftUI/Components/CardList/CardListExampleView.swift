@@ -200,6 +200,7 @@ struct AdaptiveCardListExampleView: View {
                     selectedIndex: $selectedIndex,
                     onItemClick: { selectedIndex = $0 }
                 )
+                .contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)
             }
             .emptyContent {
                 BPKButton("Find a destination") { selectedIndex = 0 }

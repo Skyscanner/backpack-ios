@@ -26,7 +26,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
         let model = CardListTestModel()
         model.expanded = true
         let fixture = await host(model: model, adaptive: true)
-        defer { fixture.isHidden = true }
+        defer { dismiss(fixture) }
         let compact = try frames(model)
         XCTAssertGreaterThan(compact[1].minY, compact[0].minY)
 
@@ -48,7 +48,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
         let model = CardListTestModel()
         model.expanded = true
         let fixture = await host(model: model, adaptive: true)
-        defer { fixture.isHidden = true }
+        defer { dismiss(fixture) }
         let initialState = model.measurements.compactMapValues(\.stateID)
         XCTAssertEqual(initialState.count, 3)
 
@@ -66,7 +66,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
             let model = CardListTestModel()
             model.sizeClass = .regular
             let fixture = await host(model: model, adaptive: adaptive)
-            defer { fixture.isHidden = true }
+            defer { dismiss(fixture) }
             let cards = try frames(model, count: 2)
             XCTAssertGreaterThan(cards[1].minY, cards[0].minY)
         }
@@ -75,7 +75,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
     func test_givenExpandedList_whenEmptyThenPopulated_thenBindingAndControlsSurvive() async throws {
         let model = CardListTestModel()
         let fixture = await host(model: model, adaptive: true, controls: true, empty: true)
-        defer { fixture.isHidden = true }
+        defer { dismiss(fixture) }
         XCTAssertNil(model.frames["card-2"])
         model.expanded = true
         await waitForFrames(model, in: fixture) { $0["card-2"] != nil }
@@ -105,7 +105,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
                 XCTAssertEqual(model.frames["controls"] != nil, controls)
                 XCTAssertEqual(model.frames["empty"] != nil, empty)
                 XCTAssertFalse(model.frames.keys.contains { $0.hasPrefix("card-") })
-                fixture.isHidden = true
+                dismiss(fixture)
             }
         }
     }
@@ -115,7 +115,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
         model.sizeClass = .regular
         model.expanded = true
         let fixture = await host(model: model, adaptive: true)
-        defer { fixture.isHidden = true }
+        defer { dismiss(fixture) }
         let columnWidth = try frames(model)[0].width
         model.count = 1
         await waitForFrames(model, in: fixture) { Set($0.keys) == ["card-0"] }
@@ -127,7 +127,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
         model.sizeClass = .regular
         model.count = 1
         let fixture = await host(model: model, adaptive: true, layout: .rail())
-        defer { fixture.isHidden = true }
+        defer { dismiss(fixture) }
         XCTAssertEqual(try frames(model, count: 1)[0].width, 600 - 2 * BPKSpacing.base.value, accuracy: 1)
     }
 
@@ -158,6 +158,11 @@ final class BPKCardListBehaviourTests: XCTestCase {
         if empty && model.count == 0 { expectedKeys.insert("empty") }
         await waitForFrames(model, in: window) { Set($0.keys) == expectedKeys }
         return window
+    }
+
+    private func dismiss(_ window: UIWindow) {
+        window.isHidden = true
+        window.rootViewController = nil
     }
 
     private func waitForFrames(
