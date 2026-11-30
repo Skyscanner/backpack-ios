@@ -304,8 +304,9 @@ BPKCardList(
 Use `.controlsContent { ... }` to insert full-width content below the section header,
 for example `BPKSingleSelectChipGroup`. It remains visible when `elements` is empty.
 Use `.emptyContent { ... }` to display content when there are no elements.
-Accessories are not shown in this state. Both modifiers are independently optional
-and absent by default, so existing calls retain their appearance and spacing.
+Footer and expansion controls are hidden in this state; section-header actions
+remain visible. Both modifiers are independently optional and absent by default,
+so existing calls retain their appearance and spacing.
 
 ### Two columns on tablets
 

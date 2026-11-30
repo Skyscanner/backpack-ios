@@ -81,7 +81,8 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
     }
 
     /// Adds optional, full-width content shown only when there are no elements.
-    /// Expansion is preserved while empty; accessories are not shown in this state.
+    /// Expansion is preserved while empty. Footer and expansion controls are hidden;
+    /// section-header actions remain visible.
     /// - Parameter content: The empty state to display. Absent by default.
     /// - Returns: A card list with the supplied empty content.
     public func emptyContent<EmptyContent: View>(@ViewBuilder _ content: () -> EmptyContent) -> Self {
@@ -131,24 +132,18 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
         }
     }
 
-    @ViewBuilder private var stackCards: some View {
-        if usesTwoColumnsOnTablet && horizontalSizeClass == .regular {
-            LazyVGrid(
-                columns: Array(
-                    repeating: GridItem(.flexible(), spacing: BPKSpacing.base.value, alignment: .topLeading),
-                    count: 2
-                ),
-                alignment: .leading,
-                spacing: BPKSpacing.base.value
-            ) {
-                ForEach(filteredCards) { element in
-                    cardForElement(element)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
-        } else {
+    private var stackCards: some View {
+        LazyVGrid(
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: BPKSpacing.base.value, alignment: .topLeading),
+                count: usesTwoColumnsOnTablet && horizontalSizeClass == .regular ? 2 : 1
+            ),
+            alignment: .leading,
+            spacing: BPKSpacing.base.value
+        ) {
             ForEach(filteredCards) { element in
                 cardForElement(element)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
