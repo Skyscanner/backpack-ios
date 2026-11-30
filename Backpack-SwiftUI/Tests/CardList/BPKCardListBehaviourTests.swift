@@ -22,7 +22,7 @@ import Backpack_SwiftUI
 
 @MainActor
 final class BPKCardListBehaviourTests: XCTestCase {
-    func test_givenTabletOptIn_whenSizeClassChanges_thenColumnsAdaptWithoutDroppingOddCard() async throws {
+    func test_givenWideOptIn_whenSizeClassChanges_thenColumnsAdaptWithoutDroppingOddCard() async throws {
         let model = CardListTestModel()
         model.expanded = true
         let fixture = await host(model: model, adaptive: true)
@@ -122,7 +122,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
         XCTAssertEqual(try frames(model, count: 1)[0].width, columnWidth, accuracy: 1)
     }
 
-    func test_givenRail_whenTabletOptInEnabled_thenSingleCardStillFillsWidth() async throws {
+    func test_givenRail_whenWideOptInEnabled_thenSingleCardStillFillsWidth() async throws {
         let model = CardListTestModel()
         model.sizeClass = .regular
         model.count = 1
@@ -226,7 +226,7 @@ private struct CardListTestFixture: View {
         ) { element in
             CardListStatefulTestCard(id: element.id)
         }
-        if let adaptive { list = list.useTwoColumnsOnTablet(adaptive) }
+        if let adaptive { list = list.useTwoColumnsWhenWide(adaptive) }
         if controls { list = list.controlsContent { BPKText("Filter").captureCardListFrame("controls") } }
         if empty { list = list.emptyContent { BPKText("No results").captureCardListFrame("empty") } }
         return list

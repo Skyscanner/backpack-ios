@@ -289,7 +289,7 @@ class BPKCardListViewTests: XCTestCase {
                 .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .useTwoColumnsOnTablet(true)
+        .useTwoColumnsWhenWide(true)
         .controlsContent {
             BPKSingleSelectChipGroup(
                 chips: [.init(text: "All"), .init(text: "Saved")],

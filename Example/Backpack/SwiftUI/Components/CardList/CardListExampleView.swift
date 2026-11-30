@@ -193,7 +193,7 @@ struct AdaptiveCardListExampleView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            .useTwoColumnsOnTablet(true)
+            .useTwoColumnsWhenWide(true)
             .controlsContent {
                 BPKSingleSelectChipGroup(
                     chips: [.init(text: "All"), .init(text: "Saved")],

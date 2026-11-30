@@ -28,7 +28,7 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
     private let headerPadding: (Edge.Set, BPKSpacing)
     private var controlsContentView: AnyView?
     private var emptyContentView: AnyView?
-    private var usesTwoColumnsOnTablet = false
+    private var usesTwoColumnsWhenWide = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Binding private var showingAllCards: Bool
 
@@ -61,13 +61,16 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
         }
     }
 
-    /// Enables two equal-width columns for stack layouts in a regular horizontal size class.
+    /// Enables two equal-width columns for stack layouts when wide.
+    /// On iOS, "wide" means the `horizontalSizeClass` environment value is `.regular`. This is based on
+    /// the available width, not the device: e.g. full-screen iPad and larger iPhones in landscape are
+    /// wide, while iPad split view or Slide Over can be compact.
     /// Disabled by default. Rail layouts are unaffected. Counts always refer to cards, not rows.
-    /// - Parameter enabled: Whether the stack should adapt to a regular horizontal size class.
-    /// - Returns: A card list with the requested tablet behaviour.
-    public func useTwoColumnsOnTablet(_ enabled: Bool) -> Self {
+    /// - Parameter enabled: Whether the stack should use two columns when wide.
+    /// - Returns: A card list with the requested wide behaviour.
+    public func useTwoColumnsWhenWide(_ enabled: Bool) -> Self {
         var result = self
-        result.usesTwoColumnsOnTablet = enabled
+        result.usesTwoColumnsWhenWide = enabled
         return result
     }
 
@@ -138,7 +141,7 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
         LazyVGrid(
             columns: Array(
                 repeating: GridItem(.flexible(), spacing: BPKSpacing.base.value, alignment: .topLeading),
-                count: usesTwoColumnsOnTablet && horizontalSizeClass == .regular ? 2 : 1
+                count: usesTwoColumnsWhenWide && horizontalSizeClass == .regular ? 2 : 1
             ),
             alignment: .leading,
             spacing: BPKSpacing.base.value

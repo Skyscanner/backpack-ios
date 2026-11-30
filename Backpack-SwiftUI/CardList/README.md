@@ -312,11 +312,13 @@ Footer and expansion controls are hidden in this state; section-header actions
 remain visible. Both modifiers are independently optional and absent by default,
 so existing calls retain their appearance and spacing.
 
-### Two columns on tablets
+### Two columns when wide
 
-`.useTwoColumnsOnTablet(true)` opts a stack into two equal-width columns whenever
-`horizontalSizeClass` is regular. Compact layouts and the default/false option use
-one column. Rail layout is unchanged. Counts refer to cards, not rows; an odd final
+`.useTwoColumnsWhenWide(true)` opts a stack into two equal-width columns when wide.
+On iOS, "wide" means the `horizontalSizeClass` environment value is `.regular`.
+This depends on the available width rather than the device type: full-screen iPad
+and larger iPhones in landscape are wide, while iPad split view or Slide Over can be
+compact. Compact layouts and the default/false option use one column. Rail layout is unchanged. Counts refer to cards, not rows; an odd final
 card occupies one column. The section header, controls, empty content and accessories span the full width.
 Backpack does not round count limits or filter the supplied elements.
 
@@ -331,7 +333,7 @@ BPKCardList(
 ) { destination in
     DestinationCard(destination: destination)
 }
-.useTwoColumnsOnTablet(true)
+.useTwoColumnsWhenWide(true)
 .controlsContent {
     BPKSingleSelectChipGroup(
         chips: chips,
