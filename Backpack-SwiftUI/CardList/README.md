@@ -316,11 +316,12 @@ so existing calls retain their appearance and spacing.
 
 `.useTwoColumnsWhenWide(true)` opts a stack into two equal-width columns when wide.
 On iOS, "wide" means the `horizontalSizeClass` environment value is `.regular`.
-This depends on the available width rather than the device type: full-screen iPad
-and larger iPhones in landscape are wide, while iPad split view or Slide Over can be
-compact. Compact layouts and the default/false option use one column. Rail layout is unchanged. Counts refer to cards, not rows; an odd final
-card occupies one column. The section header, controls, empty content and accessories span the full width.
-Backpack does not round count limits or filter the supplied elements.
+This depends on the available width rather than the device type: full-screen iPad and
+larger iPhones in landscape are wide, while iPad split view or Slide Over can be compact.
+Compact layouts and the default/false option use one column. Rail layout is unchanged.
+Counts refer to cards, not rows; an odd final card occupies one column. The section header,
+controls, empty content and accessories span the full width. Backpack does not round count
+limits or filter the supplied elements.
 
 ```swift
 BPKCardList(
