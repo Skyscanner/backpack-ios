@@ -102,10 +102,10 @@ final class BPKCardListBehaviourTests: XCTestCase {
                 let model = CardListTestModel()
                 model.count = 0
                 let fixture = await host(model: model, controls: controls, empty: empty)
+                defer { dismiss(fixture) }
                 XCTAssertEqual(model.frames["controls"] != nil, controls)
                 XCTAssertEqual(model.frames["empty"] != nil, empty)
                 XCTAssertFalse(model.frames.keys.contains { $0.hasPrefix("card-") })
-                dismiss(fixture)
             }
         }
     }
