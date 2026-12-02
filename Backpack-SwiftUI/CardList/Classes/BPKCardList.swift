@@ -26,6 +26,10 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
     private let elements: [Element]
     private let cardForElement: (_ element: Element) -> Content
     private let headerPadding: (Edge.Set, BPKSpacing)
+    private var controlsContentView: AnyView?
+    private var emptyContentView: AnyView?
+    private var usesTwoColumnsWhenWide = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Binding private var showingAllCards: Bool
 
     public init(
@@ -55,6 +59,41 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
         case .stack(let accessory):
             stackLayout(with: accessory)
         }
+    }
+
+    /// Enables two equal-width columns for stack layouts when wide.
+    /// On iOS, "wide" means the `horizontalSizeClass` environment value is `.regular`. This is based on
+    /// the available width, not the device: e.g. full-screen iPad and larger iPhones in landscape are
+    /// wide, while iPad split view or Slide Over can be compact.
+    /// Disabled by default. Rail layouts are unaffected. Counts always refer to cards, not rows.
+    /// - Parameter enabled: Whether the stack should use two columns when wide.
+    /// - Returns: A card list with the requested wide behaviour.
+    public func useTwoColumnsWhenWide(_ enabled: Bool) -> Self {
+        var result = self
+        result.usesTwoColumnsWhenWide = enabled
+        return result
+    }
+
+    /// Adds optional, full-width controls below the section header, even when the list is empty.
+    /// The content is edge to edge so scrolling controls aren't clipped. Supply your own horizontal inset,
+    /// e.g. `.contentMargins(.horizontal, BPKSpacing.base.value, for: .scrollContent)` for a chip rail.
+    /// - Parameter content: Content such as a single-select chip group. Absent by default.
+    /// - Returns: A card list with the supplied controls content.
+    public func controlsContent<ControlsContent: View>(@ViewBuilder _ content: () -> ControlsContent) -> Self {
+        var result = self
+        result.controlsContentView = AnyView(content())
+        return result
+    }
+
+    /// Adds optional, full-width content shown only when there are no elements.
+    /// Expansion is preserved while empty. Footer and expansion controls are hidden;
+    /// section-header actions remain visible.
+    /// - Parameter content: The empty state to display. Absent by default.
+    /// - Returns: A card list with the supplied empty content.
+    public func emptyContent<EmptyContent: View>(@ViewBuilder _ content: () -> EmptyContent) -> Self {
+        var result = self
+        result.emptyContentView = AnyView(content())
+        return result
     }
 
     private func railLayout(
@@ -91,12 +130,26 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
 
     private func stackLayout(with accessory: BPKCardListLayout.Accessory?) -> some View {
         cardListSkeleton(with: accessory?.sectionHeaderAction) {
-            ForEach(filteredCards) { element in
-                cardForElement(element)
-            }
-            .padding(.horizontal, .base)
+            stackCards
+                .padding(.horizontal, .base)
             accessoryView(accessory: accessory)
                 .padding(.horizontal, .base)
+        }
+    }
+
+    private var stackCards: some View {
+        LazyVGrid(
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: BPKSpacing.base.value, alignment: .topLeading),
+                count: usesTwoColumnsWhenWide && horizontalSizeClass == .regular ? 2 : 1
+            ),
+            alignment: .leading,
+            spacing: BPKSpacing.base.value
+        ) {
+            ForEach(filteredCards) { element in
+                cardForElement(element)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 
@@ -115,14 +168,24 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
                 .padding(headerPadding.0, headerPadding.1)
         }
     }
-    
+
     private func cardListSkeleton<LayoutContent: View>(
         with sectionHeaderAction: BPKCardListLayout.SectionHeaderAction?,
         @ViewBuilder andContent content: () -> LayoutContent) -> some View {
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: BPKSpacing.none) {
                 sectionHeader(with: sectionHeaderAction)
                 VStack(alignment: .leading, spacing: .base) {
-                    if elements.count > 0 {
+                    if let controlsContentView {
+                        controlsContentView
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    if elements.isEmpty {
+                        if let emptyContentView {
+                            emptyContentView
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, .base)
+                        }
+                    } else {
                         content()
                     }
                 }

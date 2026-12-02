@@ -94,7 +94,8 @@ struct CardListGroupsProvider {
                         ),
                         totalElements: 9
                     )
-                )
+                ),
+                presentable("Stack - Chips and adaptive columns", view: AdaptiveCardListExampleView())
 
             ]
         ).groups()
