@@ -131,6 +131,17 @@ final class BPKCardListBehaviourTests: XCTestCase {
         XCTAssertEqual(try frames(model, count: 1)[0].width, 600 - 2 * BPKSpacing.base.value, accuracy: 1)
     }
 
+    func test_givenNoWidthProposal_whenStacked_thenListIsAsWideAsWidestCard() async throws {
+        let model = CardListTestModel()
+        model.expanded = true
+        let fixture = await host(model: model, intrinsicWidth: true)
+        defer { dismiss(fixture) }
+        let cards = try frames(model)
+        let list = try XCTUnwrap(model.frames["list"])
+        XCTAssertGreaterThan(cards[1].width, cards[0].width)
+        XCTAssertEqual(list.width, cards[1].width + 2 * BPKSpacing.base.value, accuracy: 1)
+    }
+
     private func frames(_ model: CardListTestModel, count: Int = 3) throws -> [CGRect] {
         try (0..<count).map { try XCTUnwrap(model.frames["card-\($0)"]) }
     }
@@ -140,10 +151,12 @@ final class BPKCardListBehaviourTests: XCTestCase {
         adaptive: Bool? = nil,
         controls: Bool = false,
         empty: Bool = false,
+        intrinsicWidth: Bool = false,
         layout: BPKCardListLayout = .stack(accessory: .expand(expandText: "More", collapseText: "Less"))
     ) async -> UIWindow {
         let view = CardListTestFixture(
-            model: model, adaptive: adaptive, controls: controls, empty: empty, layout: layout
+            model: model, adaptive: adaptive, controls: controls, empty: empty,
+            intrinsicWidth: intrinsicWidth, layout: layout
         )
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 600, height: 900))
         window.rootViewController = UIHostingController(rootView: view)
@@ -156,6 +169,7 @@ final class BPKCardListBehaviourTests: XCTestCase {
         var expectedKeys = Set((0..<cardCount).map { "card-\($0)" })
         if controls { expectedKeys.insert("controls") }
         if empty && model.count == 0 { expectedKeys.insert("empty") }
+        if intrinsicWidth { expectedKeys.insert("list") }
         await waitForFrames(model, in: window) { Set($0.keys) == expectedKeys }
         return window
     }
@@ -209,12 +223,23 @@ private struct CardListTestFixture: View {
     let adaptive: Bool?
     let controls: Bool
     let empty: Bool
+    let intrinsicWidth: Bool
     let layout: BPKCardListLayout
 
     var body: some View {
-        configuredList
+        sizedList
             .environment(\.horizontalSizeClass, model.sizeClass)
             .onPreferenceChange(CardListFramesKey.self) { model.measurements = $0 }
+    }
+
+    @ViewBuilder private var sizedList: some View {
+        if intrinsicWidth {
+            configuredList
+                .fixedSize(horizontal: true, vertical: false)
+                .captureCardListFrame("list")
+        } else {
+            configuredList
+        }
     }
 
     private var configuredList: some View {
@@ -224,7 +249,12 @@ private struct CardListTestFixture: View {
             elements: (0..<model.count).map { CardListTestElement(id: $0) },
             showingAllCards: $model.expanded
         ) { element in
-            CardListStatefulTestCard(id: element.id)
+            if intrinsicWidth {
+                BPKText(element.id == 1 ? "A much longer recent search card title" : "Card \(element.id)")
+                    .captureCardListFrame("card-\(element.id)")
+            } else {
+                CardListStatefulTestCard(id: element.id)
+            }
         }
         if let adaptive { list = list.useTwoColumnsWhenWide(adaptive) }
         if controls { list = list.controlsContent { BPKText("Filter").captureCardListFrame("controls") } }

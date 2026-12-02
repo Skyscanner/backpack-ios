@@ -138,17 +138,12 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
     }
 
     private var stackCards: some View {
-        LazyVGrid(
-            columns: Array(
-                repeating: GridItem(.flexible(), spacing: BPKSpacing.base.value, alignment: .topLeading),
-                count: usesTwoColumnsWhenWide && horizontalSizeClass == .regular ? 2 : 1
-            ),
-            alignment: .leading,
+        CardColumnsLayout(
+            columns: usesTwoColumnsWhenWide && horizontalSizeClass == .regular ? 2 : 1,
             spacing: BPKSpacing.base.value
         ) {
             ForEach(filteredCards) { element in
                 cardForElement(element)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
@@ -217,6 +212,61 @@ public struct BPKCardList<Element: Identifiable, Content: View>: View {
             .stretchable()
             .accessibilityIdentifier("BPKCardListExpandButton")
         }
+    }
+}
+
+/// Places cards in equal-width columns, filling each row before starting the next.
+/// With one column it sizes and places cards like a leading-aligned `VStack`. Changing `columns`
+/// only changes the layout, so cards keep their identity and state.
+private struct CardColumnsLayout: Layout {
+    let columns: Int
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let metrics = metrics(for: proposal, subviews: subviews)
+        let width = columns == 1 || proposal.width == nil
+            ? metrics.contentWidth
+            : proposal.width ?? metrics.contentWidth
+        return CGSize(width: width, height: metrics.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let metrics = metrics(for: ProposedViewSize(width: bounds.width, height: proposal.height), subviews: subviews)
+        var y = bounds.minY
+        for (row, rowHeight) in metrics.rowHeights.enumerated() {
+            for column in 0..<columns {
+                let index = row * columns + column
+                guard index < subviews.count else { break }
+                let x = bounds.minX + CGFloat(column) * (metrics.columnWidth + spacing)
+                subviews[index].place(
+                    at: CGPoint(x: x, y: y),
+                    anchor: .topLeading,
+                    proposal: ProposedViewSize(width: metrics.columnWidth, height: nil)
+                )
+            }
+            y += rowHeight + spacing
+        }
+    }
+
+    private struct Metrics {
+        let columnWidth: CGFloat
+        let contentWidth: CGFloat
+        let rowHeights: [CGFloat]
+        let height: CGFloat
+    }
+
+    private func metrics(for proposal: ProposedViewSize, subviews: Subviews) -> Metrics {
+        let totalSpacing = spacing * CGFloat(columns - 1)
+        let proposedColumnWidth = proposal.width.map { max(0, ($0 - totalSpacing) / CGFloat(columns)) }
+        let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: proposedColumnWidth, height: nil)) }
+        let widestCard = sizes.map(\.width).max() ?? 0
+        let columnWidth = proposedColumnWidth ?? widestCard
+        let rowHeights = stride(from: 0, to: sizes.count, by: columns).map { start in
+            sizes[start..<min(start + columns, sizes.count)].map(\.height).max() ?? 0
+        }
+        let height = rowHeights.reduce(0, +) + spacing * CGFloat(max(rowHeights.count - 1, 0))
+        let contentWidth = columns == 1 ? widestCard : columnWidth * CGFloat(columns) + totalSpacing
+        return Metrics(columnWidth: columnWidth, contentWidth: contentWidth, rowHeights: rowHeights, height: height)
     }
 }
 
