@@ -53,7 +53,7 @@ public struct BPKSegmentedControl: View {
 
     public var body: some View {
         ZStack {
-            HStack(spacing: 0) {
+            SegmentedControlLayout {
                 ForEach(items.indices, id: \.self) { index in
                     segmentButton(for: index)
                         .matchedGeometryEffect(id: index, in: namespace, isSource: true)
@@ -117,6 +117,59 @@ public struct BPKSegmentedControl: View {
             self.selectedBgColor = selectedBgColor
             self.selectedTextColor = selectedTextColor
         }
+    }
+}
+
+private struct SegmentedControlLayout: Layout {
+    func sizeThatFits(
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout ()
+    ) -> CGSize {
+        let sizes = intrinsicSizes(for: subviews)
+        let width = proposal.width ?? sizes.reduce(0) { $0 + $1.width }
+        let height = sizes.map(\.height).max() ?? 0
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(
+        in bounds: CGRect,
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout ()
+    ) {
+        let sizes = intrinsicSizes(for: subviews)
+        let widths = widths(for: sizes.map(\.width), availableWidth: bounds.width)
+        var x = bounds.minX
+
+        for (subview, width) in zip(subviews, widths) {
+            subview.place(
+                at: CGPoint(x: x, y: bounds.midY),
+                anchor: .leading,
+                proposal: ProposedViewSize(width: width, height: bounds.height)
+            )
+            x += width
+        }
+    }
+
+    private func intrinsicSizes(for subviews: Subviews) -> [CGSize] {
+        subviews.map { $0.sizeThatFits(.unspecified) }
+    }
+
+    private func widths(for intrinsicWidths: [CGFloat], availableWidth: CGFloat) -> [CGFloat] {
+        guard !intrinsicWidths.isEmpty else { return [] }
+        let equalWidth = availableWidth / CGFloat(intrinsicWidths.count)
+        guard intrinsicWidths.contains(where: { $0 > equalWidth }) else {
+            return Array(repeating: equalWidth, count: intrinsicWidths.count)
+        }
+
+        let intrinsicTotal = intrinsicWidths.reduce(0, +)
+        guard intrinsicTotal <= availableWidth else {
+            return Array(repeating: equalWidth, count: intrinsicWidths.count)
+        }
+
+        let extraWidth = (availableWidth - intrinsicTotal) / CGFloat(intrinsicWidths.count)
+        return intrinsicWidths.map { $0 + extraWidth }
     }
 }
 
