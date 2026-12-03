@@ -93,8 +93,9 @@ public struct BPKSegmentedControl: View {
             )
             .frame(maxHeight: .infinity)
 
-            if index < items.count - 1 && selectedIndex != index && selectedIndex != index + 1 {
+            if index < items.count - 1 {
                 separator
+                    .opacity(selectedIndex == index || selectedIndex == index + 1 ? 0 : 1)
             }
         }
     }
@@ -120,15 +121,24 @@ public struct BPKSegmentedControl: View {
     }
 }
 
-private struct SegmentedControlLayout: Layout {
+struct SegmentedControlLayout: Layout {
+    struct Cache {
+        let intrinsicSizes: [CGSize]
+        var widths: [CGFloat] = []
+        var widthsAvailableWidth: CGFloat? = nil
+    }
+
+    func makeCache(subviews: Subviews) -> Cache {
+        Cache(intrinsicSizes: subviews.map { $0.sizeThatFits(.unspecified) })
+    }
+
     func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
-        cache: inout ()
+        cache: inout Cache
     ) -> CGSize {
-        let sizes = intrinsicSizes(for: subviews)
-        let width = proposal.width ?? sizes.reduce(0) { $0 + $1.width }
-        let height = sizes.map(\.height).max() ?? 0
+        let width = proposal.width ?? cache.intrinsicSizes.reduce(0) { $0 + $1.width }
+        let height = cache.intrinsicSizes.map(\.height).max() ?? 0
         return CGSize(width: width, height: height)
     }
 
@@ -136,27 +146,50 @@ private struct SegmentedControlLayout: Layout {
         in bounds: CGRect,
         proposal: ProposedViewSize,
         subviews: Subviews,
-        cache: inout ()
+        cache: inout Cache
     ) {
-        let sizes = intrinsicSizes(for: subviews)
-        let widths = widths(for: sizes.map(\.width), availableWidth: bounds.width)
-        var x = bounds.minX
-
-        for (subview, width) in zip(subviews, widths) {
-            subview.place(
-                at: CGPoint(x: x, y: bounds.midY),
-                anchor: .leading,
-                proposal: ProposedViewSize(width: width, height: bounds.height)
+        if cache.widthsAvailableWidth != bounds.width {
+            cache.widths = Self.distributeWidths(
+                cache.intrinsicSizes.map(\.width),
+                availableWidth: bounds.width
             )
-            x += width
+            cache.widthsAvailableWidth = bounds.width
+        }
+        switch subviews.layoutDirection {
+        case .leftToRight:
+            var x = bounds.minX
+            for (subview, width) in zip(subviews, cache.widths) {
+                subview.place(
+                    at: CGPoint(x: x, y: bounds.midY),
+                    anchor: .leading,
+                    proposal: ProposedViewSize(width: width, height: bounds.height)
+                )
+                x += width
+            }
+        case .rightToLeft:
+            var x = bounds.maxX
+            for (subview, width) in zip(subviews, cache.widths) {
+                subview.place(
+                    at: CGPoint(x: x, y: bounds.midY),
+                    anchor: .trailing,
+                    proposal: ProposedViewSize(width: width, height: bounds.height)
+                )
+                x -= width
+            }
+        @unknown default:
+            var x = bounds.minX
+            for (subview, width) in zip(subviews, cache.widths) {
+                subview.place(
+                    at: CGPoint(x: x, y: bounds.midY),
+                    anchor: .leading,
+                    proposal: ProposedViewSize(width: width, height: bounds.height)
+                )
+                x += width
+            }
         }
     }
 
-    private func intrinsicSizes(for subviews: Subviews) -> [CGSize] {
-        subviews.map { $0.sizeThatFits(.unspecified) }
-    }
-
-    private func widths(for intrinsicWidths: [CGFloat], availableWidth: CGFloat) -> [CGFloat] {
+    static func distributeWidths(_ intrinsicWidths: [CGFloat], availableWidth: CGFloat) -> [CGFloat] {
         guard !intrinsicWidths.isEmpty else { return [] }
         let equalWidth = availableWidth / CGFloat(intrinsicWidths.count)
         guard intrinsicWidths.contains(where: { $0 > equalWidth }) else {

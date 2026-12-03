@@ -21,6 +21,98 @@ import SwiftUI
 @testable import Backpack_SwiftUI
 
 class BPKSegmentedControlTests: XCTestCase {
+    func test_equalWidthSegments_whenAllLabelsFit() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [40, 60, 50],
+            availableWidth: 180
+        )
+
+        XCTAssertEqual(widths, [60, 60, 60])
+    }
+
+    func test_longLabelReceivesAdditionalWidth_whenAllLabelsFit() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [100, 30, 20],
+            availableWidth: 180
+        )
+
+        XCTAssertEqual(widths, [110, 40, 30])
+    }
+
+    func test_twoLongLabelsReceiveAdditionalWidth_whenBothFit() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [110, 100, 30],
+            availableWidth: 300
+        )
+
+        XCTAssertEqual(widths, [130, 120, 50])
+        XCTAssertEqual(widths.reduce(0, +), 300)
+    }
+
+    func test_segmentsRemainWithinAvailableWidth_whenLabelsCannotAllFit() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [100, 50, 40],
+            availableWidth: 150
+        )
+
+        XCTAssertEqual(widths, [50, 50, 50])
+    }
+
+    func test_twoLongLabelsRemainBounded_whenTheyCannotBothFit() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [180, 160, 30],
+            availableWidth: 240
+        )
+
+        XCTAssertEqual(widths, [80, 80, 80])
+        XCTAssertLessThanOrEqual(widths.reduce(0, +), 240)
+    }
+
+    func test_twoLongLabels_areNotTruncated_whenTheyFit() {
+        assertSnapshot(
+            BPKSegmentedControl(
+                items: ["Heen- en terugvlucht", "Enkele reis", "Meerdere steden"],
+                selectedIndex: .constant(0),
+                accessibilityLabel: "bpk_segmented_control_long_labels"
+            )
+            .frame(width: 375)
+        )
+    }
+
+    func test_arabicLabels_areNotTruncated_whenTheyFit() {
+        assertSnapshot(
+            BPKSegmentedControl(
+                items: ["ذهاب وعودة", "ذهاب فقط", "مدن متعددة أو رحلة"],
+                selectedIndex: .constant(2),
+                accessibilityLabel: "bpk_segmented_control_arabic_labels"
+            )
+            .frame(width: 375)
+            .environment(\.layoutDirection, .rightToLeft)
+        )
+    }
+
+    func test_boundaryWidth_keepsAllocationStable_whenFirstTabIsSelected() {
+        assertSnapshot(
+            BPKSegmentedControl(
+                items: ["Long label", "Short", "Short"],
+                selectedIndex: .constant(0),
+                accessibilityLabel: "bpk_segmented_control_boundary_first"
+            )
+            .frame(width: 220.5)
+        )
+    }
+
+    func test_boundaryWidth_keepsAllocationStable_whenMiddleTabIsSelected() {
+        assertSnapshot(
+            BPKSegmentedControl(
+                items: ["Long label", "Short", "Short"],
+                selectedIndex: .constant(1),
+                accessibilityLabel: "bpk_segmented_control_boundary_middle"
+            )
+            .frame(width: 220.5)
+        )
+    }
+
     func test_firstSegmentSelected() {
         assertSnapshot(
             BPKSegmentedControl(
