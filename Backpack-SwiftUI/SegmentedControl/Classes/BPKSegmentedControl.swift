@@ -104,6 +104,8 @@ public struct BPKSegmentedControl: View {
         Rectangle()
             .fill(Color(.lineColor))
             .frame(width: 1, height: segmentHeight)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     public struct Style {
@@ -123,7 +125,7 @@ public struct BPKSegmentedControl: View {
 
 struct SegmentedControlLayout: Layout {
     struct Cache {
-        let intrinsicSizes: [CGSize]
+        var intrinsicSizes: [CGSize]
         var widths: [CGFloat] = []
         var widthsAvailableWidth: CGFloat? = nil
     }
@@ -132,11 +134,16 @@ struct SegmentedControlLayout: Layout {
         Cache(intrinsicSizes: subviews.map { $0.sizeThatFits(.unspecified) })
     }
 
+    func updateCache(_ cache: inout Cache, subviews: Subviews) {
+        updateCache(&cache, intrinsicSizes: subviews.map { $0.sizeThatFits(.unspecified) })
+    }
+
     func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
         cache: inout Cache
     ) -> CGSize {
+        refreshCacheIfNeeded(&cache, subviews: subviews)
         let width = proposal.width ?? cache.intrinsicSizes.reduce(0) { $0 + $1.width }
         let height = cache.intrinsicSizes.map(\.height).max() ?? 0
         return CGSize(width: width, height: height)
@@ -148,6 +155,7 @@ struct SegmentedControlLayout: Layout {
         subviews: Subviews,
         cache: inout Cache
     ) {
+        refreshCacheIfNeeded(&cache, subviews: subviews)
         if cache.widthsAvailableWidth != bounds.width {
             cache.widths = Self.distributeWidths(
                 cache.intrinsicSizes.map(\.width),
@@ -187,6 +195,21 @@ struct SegmentedControlLayout: Layout {
                 x += width
             }
         }
+    }
+
+    private func refreshCacheIfNeeded(_ cache: inout Cache, subviews: Subviews) {
+        let intrinsicSizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        guard cache.intrinsicSizes == intrinsicSizes,
+              cache.widths.isEmpty || cache.widths.count == subviews.count else {
+            updateCache(&cache, intrinsicSizes: intrinsicSizes)
+            return
+        }
+    }
+
+    private func updateCache(_ cache: inout Cache, intrinsicSizes: [CGSize]) {
+        cache.intrinsicSizes = intrinsicSizes
+        cache.widths = []
+        cache.widthsAvailableWidth = nil
     }
 
     static func distributeWidths(_ intrinsicWidths: [CGFloat], availableWidth: CGFloat) -> [CGFloat] {
