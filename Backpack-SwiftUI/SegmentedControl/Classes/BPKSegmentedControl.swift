@@ -24,6 +24,8 @@ import SwiftUI
 /// to an Int property that determines which segment is selected.
 /// The colours can be customised using the`style` parameter.
 public struct BPKSegmentedControl: View {
+    private static let separatorWidth: CGFloat = 1
+
     private var items: [String]
     private var accessibilityLabel: String
     @Binding private var selectedIndex: Int
@@ -53,7 +55,7 @@ public struct BPKSegmentedControl: View {
 
     public var body: some View {
         ZStack {
-            HStack(spacing: 0) {
+            SegmentedControlLayout {
                 ForEach(items.indices, id: \.self) { index in
                     segmentButton(for: index)
                         .matchedGeometryEffect(id: index, in: namespace, isSource: true)
@@ -74,35 +76,33 @@ public struct BPKSegmentedControl: View {
 
     @ViewBuilder
     private func segmentButton(for index: Int) -> some View {
-        HStack(spacing: 0) {
-            Button(
-                action: {
-                    guard selectedIndex != index else { return }
-                    withAnimation { selectedIndex = index }
-                },
-                label: {
-                    Text(items[index])
-                        .font(style: .label2)
-                        .frame(maxWidth: .infinity, minHeight: segmentHeight)
-                        .foregroundColor(selectedIndex == index ? style.selectedTextColor : style.textColor)
-                        .accessibilityIdentifier("\(accessibilityLabel)_\(index)")
-                        .accessibilityAddTraits(selectedIndex == index ? .isSelected : [])
-                        .sizeCategory(.large)
-
-                }
-            )
-            .frame(maxHeight: .infinity)
-
-            if index < items.count - 1 && selectedIndex != index && selectedIndex != index + 1 {
-                separator
+        Button(
+            action: {
+                guard selectedIndex != index else { return }
+                withAnimation { selectedIndex = index }
+            },
+            label: {
+                Text(items[index])
+                    .font(style: .label2)
+                    .frame(maxWidth: .infinity, minHeight: segmentHeight)
+                    .padding(.trailing, index < items.count - 1 ? Self.separatorWidth : 0)
+                    .foregroundColor(selectedIndex == index ? style.selectedTextColor : style.textColor)
+                    .accessibilityIdentifier("\(accessibilityLabel)_\(index)")
+                    .accessibilityAddTraits(selectedIndex == index ? .isSelected : [])
+                    .sizeCategory(.large)
+            }
+        )
+        .frame(maxHeight: .infinity)
+        .overlay(alignment: .trailing) {
+            if index < items.count - 1 {
+                Rectangle()
+                    .fill(Color(.lineColor))
+                    .frame(width: Self.separatorWidth, height: segmentHeight)
+                    .opacity(selectedIndex == index || selectedIndex == index + 1 ? 0 : 1)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
         }
-    }
-
-    private var separator: some View {
-        Rectangle()
-            .fill(Color(.lineColor))
-            .frame(width: 1, height: segmentHeight)
     }
 
     public struct Style {
@@ -118,6 +118,116 @@ public struct BPKSegmentedControl: View {
             self.selectedTextColor = selectedTextColor
         }
     }
+}
+
+struct SegmentedControlLayout: Layout {
+    struct Cache {
+        var intrinsicSizes: [CGSize]
+        var widths: [CGFloat] = []
+        var cachedAvailableWidth: CGFloat? = nil
+    }
+
+    func makeCache(subviews: Subviews) -> Cache {
+        Cache(intrinsicSizes: subviews.map { $0.sizeThatFits(.unspecified) })
+    }
+
+    func updateCache(_ cache: inout Cache, subviews: Subviews) {
+        cache.intrinsicSizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        cache.widths = []
+        cache.cachedAvailableWidth = nil
+    }
+
+    func sizeThatFits(
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout Cache
+    ) -> CGSize {
+        let width = proposal.width ?? cache.intrinsicSizes.reduce(0) { $0 + $1.width }
+        let height = cache.intrinsicSizes.map(\.height).max() ?? 0
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(
+        in bounds: CGRect,
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout Cache
+    ) {
+        refreshCacheIfNeeded(&cache, subviews: subviews)
+        if cache.cachedAvailableWidth.map({ !Self.isApproximatelyEqual($0, bounds.width) }) ?? true {
+            cache.widths = Self.distributeWidths(
+                cache.intrinsicSizes.map(\.width),
+                availableWidth: bounds.width
+            )
+            cache.cachedAvailableWidth = bounds.width
+        }
+        let isRightToLeft = subviews.layoutDirection == .rightToLeft
+        var position = isRightToLeft ? bounds.maxX : bounds.minX
+        for (subview, width) in zip(subviews, cache.widths) {
+            subview.place(
+                at: CGPoint(x: position, y: bounds.midY),
+                anchor: isRightToLeft ? .trailing : .leading,
+                proposal: ProposedViewSize(width: width, height: nil)
+            )
+            position += isRightToLeft ? -width : width
+        }
+    }
+
+    private func refreshCacheIfNeeded(_ cache: inout Cache, subviews: Subviews) {
+        guard cache.intrinsicSizes.count == subviews.count,
+              cache.widths.isEmpty || cache.widths.count == subviews.count else {
+            updateCache(&cache, subviews: subviews)
+            return
+        }
+    }
+
+    private static func isApproximatelyEqual(_ lhs: CGFloat, _ rhs: CGFloat) -> Bool {
+        abs(lhs - rhs) <= 0.001
+    }
+
+    static func distributeWidths(_ intrinsicWidths: [CGFloat], availableWidth: CGFloat) -> [CGFloat] {
+        guard !intrinsicWidths.isEmpty else { return [] }
+        let equalWidth = availableWidth / CGFloat(intrinsicWidths.count)
+        guard intrinsicWidths.contains(where: { $0 > equalWidth }) else {
+            return Array(repeating: equalWidth, count: intrinsicWidths.count)
+        }
+
+        let intrinsicTotal = intrinsicWidths.reduce(0, +)
+        guard intrinsicTotal <= availableWidth else {
+            return Array(repeating: equalWidth, count: intrinsicWidths.count)
+        }
+
+        let extraWidth = (availableWidth - intrinsicTotal) / CGFloat(intrinsicWidths.count)
+        let widths = intrinsicWidths.map { $0 + extraWidth }
+        guard equalWidth >= Self.minimumSegmentWidth else {
+            return Array(repeating: equalWidth, count: intrinsicWidths.count)
+        }
+        guard widths.contains(where: { $0 < Self.minimumSegmentWidth }) else { return widths }
+
+        var result = widths
+        var adjustableIndices = Array(result.indices)
+        while true {
+            let minimumIndices = adjustableIndices.filter { result[$0] < Self.minimumSegmentWidth }
+            guard !minimumIndices.isEmpty else { break }
+
+            let deficit = minimumIndices.reduce(0) { $0 + Self.minimumSegmentWidth - result[$1] }
+            for index in minimumIndices {
+                result[index] = Self.minimumSegmentWidth
+            }
+            adjustableIndices.removeAll { minimumIndices.contains($0) }
+            guard !adjustableIndices.isEmpty else {
+                return Array(repeating: equalWidth, count: intrinsicWidths.count)
+            }
+
+            let reduction = deficit / CGFloat(adjustableIndices.count)
+            for index in adjustableIndices {
+                result[index] -= reduction
+            }
+        }
+        return result
+    }
+
+    private static let minimumSegmentWidth: CGFloat = 44
 }
 
 // MARK: - Default component style
