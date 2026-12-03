@@ -21,13 +21,26 @@ import SwiftUI
 @testable import Backpack_SwiftUI
 
 class BPKSegmentedControlTests: XCTestCase {
+    private func assertWidths(
+        _ actual: [CGFloat],
+        equalTo expected: [CGFloat],
+        accuracy: CGFloat = 0.001,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertEqual(actual.count, expected.count, file: file, line: line)
+        for (actualWidth, expectedWidth) in zip(actual, expected) {
+            XCTAssertEqual(actualWidth, expectedWidth, accuracy: accuracy, file: file, line: line)
+        }
+    }
+
     func test_equalWidthSegments_whenAllLabelsFit() {
         let widths = SegmentedControlLayout.distributeWidths(
             [40, 60, 50],
             availableWidth: 180
         )
 
-        XCTAssertEqual(widths, [60, 60, 60])
+        assertWidths(widths, equalTo: [60, 60, 60])
     }
 
     func test_longLabelReceivesAdditionalWidth_whenAllLabelsFit() {
@@ -36,7 +49,7 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 180
         )
 
-        XCTAssertEqual(widths, [92, 44, 44])
+        assertWidths(widths, equalTo: [92, 44, 44])
         XCTAssertTrue(widths.allSatisfy { $0 >= 44 })
         XCTAssertEqual(widths.reduce(0, +), 180)
     }
@@ -47,7 +60,7 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 300
         )
 
-        XCTAssertEqual(widths, [130, 120, 50])
+        assertWidths(widths, equalTo: [130, 120, 50])
         XCTAssertEqual(widths.reduce(0, +), 300)
     }
 
@@ -57,7 +70,7 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 150
         )
 
-        XCTAssertEqual(widths, [50, 50, 50])
+        assertWidths(widths, equalTo: [50, 50, 50])
     }
 
     func test_twoLongLabelsRemainBounded_whenTheyCannotBothFit() {
@@ -66,7 +79,7 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 240
         )
 
-        XCTAssertEqual(widths, [80, 80, 80])
+        assertWidths(widths, equalTo: [80, 80, 80])
         XCTAssertLessThanOrEqual(widths.reduce(0, +), 240)
     }
 
@@ -76,7 +89,7 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 220
         )
 
-        XCTAssertEqual(widths, [132, 44, 44])
+        assertWidths(widths, equalTo: [132, 44, 44])
         XCTAssertTrue(widths.allSatisfy { $0 >= 44 })
         XCTAssertEqual(widths.reduce(0, +), 220)
     }
@@ -87,7 +100,7 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 120
         )
 
-        XCTAssertEqual(widths, [40, 40, 40])
+        assertWidths(widths, equalTo: [40, 40, 40])
     }
 
     func test_twoLongLabels_areNotTruncated_whenTheyFit() {
