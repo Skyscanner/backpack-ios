@@ -36,7 +36,9 @@ class BPKSegmentedControlTests: XCTestCase {
             availableWidth: 180
         )
 
-        XCTAssertEqual(widths, [110, 40, 30])
+        XCTAssertEqual(widths, [92, 44, 44])
+        XCTAssertTrue(widths.allSatisfy { $0 >= 44 })
+        XCTAssertEqual(widths.reduce(0, +), 180)
     }
 
     func test_twoLongLabelsReceiveAdditionalWidth_whenBothFit() {
@@ -66,6 +68,26 @@ class BPKSegmentedControlTests: XCTestCase {
 
         XCTAssertEqual(widths, [80, 80, 80])
         XCTAssertLessThanOrEqual(widths.reduce(0, +), 240)
+    }
+
+    func test_segmentsHaveMinimumTapTargetWidth_whenSpaceAllows() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [150, 10, 10],
+            availableWidth: 220
+        )
+
+        XCTAssertEqual(widths, [132, 44, 44])
+        XCTAssertTrue(widths.allSatisfy { $0 >= 44 })
+        XCTAssertEqual(widths.reduce(0, +), 220)
+    }
+
+    func test_segmentsUseEqualFallback_whenMinimumTapTargetsCannotFit() {
+        let widths = SegmentedControlLayout.distributeWidths(
+            [100, 20, 20],
+            availableWidth: 120
+        )
+
+        XCTAssertEqual(widths, [40, 40, 40])
     }
 
     func test_twoLongLabels_areNotTruncated_whenTheyFit() {
@@ -98,7 +120,7 @@ class BPKSegmentedControlTests: XCTestCase {
                 selectedIndex: .constant(0),
                 accessibilityLabel: "bpk_segmented_control_boundary_first"
             )
-            .frame(width: 220.5)
+            .frame(width: 222)
         )
     }
 
@@ -109,7 +131,7 @@ class BPKSegmentedControlTests: XCTestCase {
                 selectedIndex: .constant(1),
                 accessibilityLabel: "bpk_segmented_control_boundary_middle"
             )
-            .frame(width: 220.5)
+            .frame(width: 222)
         )
     }
 

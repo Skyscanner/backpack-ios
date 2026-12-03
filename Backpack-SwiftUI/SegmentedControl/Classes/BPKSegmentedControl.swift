@@ -135,7 +135,9 @@ struct SegmentedControlLayout: Layout {
     }
 
     func updateCache(_ cache: inout Cache, subviews: Subviews) {
-        updateCache(&cache, intrinsicSizes: subviews.map { $0.sizeThatFits(.unspecified) })
+        cache.intrinsicSizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        cache.widths = []
+        cache.widthsAvailableWidth = nil
     }
 
     func sizeThatFits(
@@ -143,7 +145,6 @@ struct SegmentedControlLayout: Layout {
         subviews: Subviews,
         cache: inout Cache
     ) -> CGSize {
-        refreshCacheIfNeeded(&cache, subviews: subviews)
         let width = proposal.width ?? cache.intrinsicSizes.reduce(0) { $0 + $1.width }
         let height = cache.intrinsicSizes.map(\.height).max() ?? 0
         return CGSize(width: width, height: height)
@@ -156,60 +157,35 @@ struct SegmentedControlLayout: Layout {
         cache: inout Cache
     ) {
         refreshCacheIfNeeded(&cache, subviews: subviews)
-        if cache.widthsAvailableWidth != bounds.width {
+        if cache.widthsAvailableWidth.map({ !Self.isApproximatelyEqual($0, bounds.width) }) ?? true {
             cache.widths = Self.distributeWidths(
                 cache.intrinsicSizes.map(\.width),
                 availableWidth: bounds.width
             )
             cache.widthsAvailableWidth = bounds.width
         }
-        switch subviews.layoutDirection {
-        case .leftToRight:
-            var x = bounds.minX
-            for (subview, width) in zip(subviews, cache.widths) {
-                subview.place(
-                    at: CGPoint(x: x, y: bounds.midY),
-                    anchor: .leading,
-                    proposal: ProposedViewSize(width: width, height: bounds.height)
-                )
-                x += width
-            }
-        case .rightToLeft:
-            var x = bounds.maxX
-            for (subview, width) in zip(subviews, cache.widths) {
-                subview.place(
-                    at: CGPoint(x: x, y: bounds.midY),
-                    anchor: .trailing,
-                    proposal: ProposedViewSize(width: width, height: bounds.height)
-                )
-                x -= width
-            }
-        @unknown default:
-            var x = bounds.minX
-            for (subview, width) in zip(subviews, cache.widths) {
-                subview.place(
-                    at: CGPoint(x: x, y: bounds.midY),
-                    anchor: .leading,
-                    proposal: ProposedViewSize(width: width, height: bounds.height)
-                )
-                x += width
-            }
+        let isRightToLeft = subviews.layoutDirection == .rightToLeft
+        var position = isRightToLeft ? bounds.maxX : bounds.minX
+        for (subview, width) in zip(subviews, cache.widths) {
+            subview.place(
+                at: CGPoint(x: position, y: bounds.midY),
+                anchor: isRightToLeft ? .trailing : .leading,
+                proposal: ProposedViewSize(width: width, height: nil)
+            )
+            position += isRightToLeft ? -width : width
         }
     }
 
     private func refreshCacheIfNeeded(_ cache: inout Cache, subviews: Subviews) {
-        let intrinsicSizes = subviews.map { $0.sizeThatFits(.unspecified) }
-        guard cache.intrinsicSizes == intrinsicSizes,
+        guard cache.intrinsicSizes.count == subviews.count,
               cache.widths.isEmpty || cache.widths.count == subviews.count else {
-            updateCache(&cache, intrinsicSizes: intrinsicSizes)
+            updateCache(&cache, subviews: subviews)
             return
         }
     }
 
-    private func updateCache(_ cache: inout Cache, intrinsicSizes: [CGSize]) {
-        cache.intrinsicSizes = intrinsicSizes
-        cache.widths = []
-        cache.widthsAvailableWidth = nil
+    private static func isApproximatelyEqual(_ lhs: CGFloat, _ rhs: CGFloat) -> Bool {
+        abs(lhs - rhs) <= 0.001
     }
 
     static func distributeWidths(_ intrinsicWidths: [CGFloat], availableWidth: CGFloat) -> [CGFloat] {
@@ -225,7 +201,34 @@ struct SegmentedControlLayout: Layout {
         }
 
         let extraWidth = (availableWidth - intrinsicTotal) / CGFloat(intrinsicWidths.count)
-        return intrinsicWidths.map { $0 + extraWidth }
+        let widths = intrinsicWidths.map { $0 + extraWidth }
+        let minimumWidth: CGFloat = 44
+        guard equalWidth >= minimumWidth else {
+            return Array(repeating: equalWidth, count: intrinsicWidths.count)
+        }
+        guard widths.contains(where: { $0 < minimumWidth }) else { return widths }
+
+        var result = widths
+        var adjustableIndices = Array(result.indices)
+        while true {
+            let minimumIndices = adjustableIndices.filter { result[$0] < minimumWidth }
+            guard !minimumIndices.isEmpty else { break }
+
+            let deficit = minimumIndices.reduce(0) { $0 + minimumWidth - result[$1] }
+            for index in minimumIndices {
+                result[index] = minimumWidth
+            }
+            adjustableIndices.removeAll { minimumIndices.contains($0) }
+            guard !adjustableIndices.isEmpty else {
+                return Array(repeating: equalWidth, count: intrinsicWidths.count)
+            }
+
+            let reduction = deficit / CGFloat(adjustableIndices.count)
+            for index in adjustableIndices {
+                result[index] -= reduction
+            }
+        }
+        return result
     }
 }
 
