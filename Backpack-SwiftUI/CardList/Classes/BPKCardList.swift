@@ -223,15 +223,15 @@ private struct CardColumnsLayout: Layout {
     let spacing: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let metrics = metrics(for: proposal, subviews: subviews)
-        let width = columns == 1 || proposal.width == nil
-            ? metrics.contentWidth
-            : proposal.width ?? metrics.contentWidth
+        // An infinite width is treated like no width, so cards are never proposed an infinite width.
+        let proposedWidth = proposal.width.flatMap { $0.isFinite ? $0 : nil }
+        let metrics = metrics(forWidth: proposedWidth, subviews: subviews)
+        let width = columns > 1 ? (proposedWidth ?? metrics.contentWidth) : metrics.contentWidth
         return CGSize(width: width, height: metrics.height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let metrics = metrics(for: ProposedViewSize(width: bounds.width, height: proposal.height), subviews: subviews)
+        let metrics = metrics(forWidth: bounds.width, subviews: subviews)
         var y = bounds.minY
         for (row, rowHeight) in metrics.rowHeights.enumerated() {
             for column in 0..<columns {
@@ -255,9 +255,9 @@ private struct CardColumnsLayout: Layout {
         let height: CGFloat
     }
 
-    private func metrics(for proposal: ProposedViewSize, subviews: Subviews) -> Metrics {
+    private func metrics(forWidth width: CGFloat?, subviews: Subviews) -> Metrics {
         let totalSpacing = spacing * CGFloat(columns - 1)
-        let proposedColumnWidth = proposal.width.map { max(0, ($0 - totalSpacing) / CGFloat(columns)) }
+        let proposedColumnWidth = width.map { max(0, ($0 - totalSpacing) / CGFloat(columns)) }
         let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: proposedColumnWidth, height: nil)) }
         let widestCard = sizes.map(\.width).max() ?? 0
         let columnWidth = proposedColumnWidth ?? widestCard

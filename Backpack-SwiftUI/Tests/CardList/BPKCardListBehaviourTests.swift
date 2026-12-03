@@ -142,6 +142,20 @@ final class BPKCardListBehaviourTests: XCTestCase {
         XCTAssertEqual(list.width, cards[1].width + 2 * BPKSpacing.base.value, accuracy: 1)
     }
 
+    func test_givenNoWidthProposal_whenTwoColumns_thenEachColumnIsAsWideAsWidestCard() async throws {
+        let model = CardListTestModel()
+        model.expanded = true
+        model.sizeClass = .regular
+        let fixture = await host(model: model, adaptive: true, intrinsicWidth: true)
+        defer { dismiss(fixture) }
+        let cards = try frames(model)
+        let list = try XCTUnwrap(model.frames["list"])
+        let spacing = BPKSpacing.base.value
+        XCTAssertEqual(cards[0].minY, cards[1].minY, accuracy: 1)
+        XCTAssertEqual(cards[1].minX - cards[0].minX, cards[1].width + spacing, accuracy: 1)
+        XCTAssertEqual(list.width, 2 * cards[1].width + spacing + 2 * spacing, accuracy: 1)
+    }
+
     private func frames(_ model: CardListTestModel, count: Int = 3) throws -> [CGRect] {
         try (0..<count).map { try XCTUnwrap(model.frames["card-\($0)"]) }
     }
