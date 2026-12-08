@@ -20,7 +20,7 @@ internal extension BPKIconBullet.Size {
 
     var iconSize: BPKIcon.Size? {
         switch self {
-        case .small:
+        case .small, .xsmall:
             return nil
         case .medium:
             return .small

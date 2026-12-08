@@ -22,6 +22,9 @@ import SwiftUI
 
 class BPKIconBulletTests: XCTestCase {
     let styles: [(BPKIconBullet.Style, BPKIconBullet.Size)] = [
+        (.loyalty, .xsmall),
+        (.brand, .xsmall),
+        (.strong, .xsmall),
         (.loyalty, .small),
         (.brand, .small),
         (.strong, .small),

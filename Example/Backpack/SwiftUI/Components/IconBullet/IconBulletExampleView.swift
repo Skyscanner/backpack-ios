@@ -23,7 +23,7 @@ import Backpack_SwiftUI
 struct IconBulletExampleView: View {
     
     let styles: [BPKIconBullet.Style] = [.loyalty, .strong, .brand]
-    let sizes: [BPKIconBullet.Size] = [.small, .medium, .large]
+    let sizes: [BPKIconBullet.Size] = [.xsmall, .small, .medium, .large]
     var body: some View {
         VStack(spacing: 16) {
             ForEach(sizes, id: \.self) { size in
