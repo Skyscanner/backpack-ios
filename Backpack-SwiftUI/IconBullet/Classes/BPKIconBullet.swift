@@ -24,7 +24,7 @@ public struct BPKIconBullet: View {
     private var style: BPKIconBullet.Style = .loyalty
     private var size: BPKIconBullet.Size = .xsmall
     
-    @ScaledMetric private var scaledXSmallDimension: CGFloat = 16
+    @ScaledMetric private var scaledXsmallDimension: CGFloat = 16
     @ScaledMetric private var scaledSmallDimension: CGFloat = 24
     @ScaledMetric private var scaledMediumDimension: CGFloat = 32
     @ScaledMetric private var scaledLargeDimension: CGFloat = 48
@@ -41,7 +41,7 @@ public struct BPKIconBullet: View {
 
         switch size {
         case .xsmall:
-            return BPKFont.enableDynamicType ? scaledXSmallDimension : xsmallDimension
+            return BPKFont.enableDynamicType ? scaledXsmallDimension : xsmallDimension
         case .small:
             return BPKFont.enableDynamicType ? scaledSmallDimension : smallDimension
         case .medium:
