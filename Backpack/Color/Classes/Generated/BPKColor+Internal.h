@@ -40,6 +40,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, class, readonly) UIColor * internalBadgeBackgroundNormalColor;
 
 /**
+ * The `badgeBackgroundLoyaltyColor` internal color.
+ */
+@property(nonatomic, class, readonly) UIColor * internalBadgeBackgroundLoyaltyColor;
+
+/**
  * The `infoBannerDefaultColor` internal color.
  */
 @property(nonatomic, class, readonly) UIColor * internalInfoBannerDefaultColor;
@@ -195,6 +200,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, class, readonly) UIColor * internalButtonLinkPressedForegroundColor;
 
 /**
+ * The `buttonLoyaltyPressedBackgroundColor` internal color.
+ */
+@property(nonatomic, class, readonly) UIColor * internalButtonLoyaltyPressedBackgroundColor;
+
+/**
  * The `buttonPrimaryOnLightDisabledBackgroundColor` internal color.
  */
 @property(nonatomic, class, readonly) UIColor * internalButtonPrimaryOnLightDisabledBackgroundColor;
@@ -223,6 +233,11 @@ NS_ASSUME_NONNULL_BEGIN
  * The `buttonPrimaryOnDarkDisabledBackgroundColor` internal color.
  */
 @property(nonatomic, class, readonly) UIColor * internalButtonPrimaryOnDarkDisabledBackgroundColor;
+
+/**
+ * The `buttonLoyaltyNormalBackgroundColor` internal color.
+ */
+@property(nonatomic, class, readonly) UIColor * internalButtonLoyaltyNormalBackgroundColor;
 
 /**
  * The `buttonLinkOnDarkPressedForegroundColor` internal color.

@@ -48,6 +48,13 @@ NS_ASSUME_NONNULL_BEGIN
 ///-----------------------
 
 /**
+ * The `borderLoyaltyColor` dynamic color from the Backpack palette.
+ *
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+*/
+@property(nonatomic, class, readonly) UIColor * borderLoyaltyColor;
+
+/**
  * The `canvasColor` dynamic color from the Backpack palette.
  *
  * <div style="width: 100px; height: 100px; background-color: #ffffffff; background: linear-gradient(0.375turn, #ffffffff 49%, #010913ff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
@@ -83,9 +90,16 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, class, readonly) UIColor * corePrimaryColor;
 
 /**
+ * The `coreLoyaltyColor` dynamic color from the Backpack palette.
+ *
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+*/
+@property(nonatomic, class, readonly) UIColor * coreLoyaltyColor;
+
+/**
  * The `statusLoyaltySpotColor` dynamic color from the Backpack palette.
  *
- * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #c9fc70ff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * statusLoyaltySpotColor;
 
@@ -158,6 +172,13 @@ NS_ASSUME_NONNULL_BEGIN
  * <div style="width: 100px; height: 100px; background-color: #05203cff; background: linear-gradient(0.375turn, #05203cff 49%, #010913ff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * surfaceContrastColor;
+
+/**
+ * The `surfaceLoyaltyColor` dynamic color from the Backpack palette.
+ *
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+*/
+@property(nonatomic, class, readonly) UIColor * surfaceLoyaltyColor;
 
 /**
  * The `surfaceElevatedColor` dynamic color from the Backpack palette.
@@ -249,6 +270,13 @@ NS_ASSUME_NONNULL_BEGIN
  * <div style="width: 100px; height: 100px; background-color: #0c838aff; background: linear-gradient(0.375turn, #0c838aff 49%, #62f1c6ff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * textSuccessColor;
+
+/**
+ * The `textLoyaltyColor` dynamic color from the Backpack palette.
+ *
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #c9fc70ff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+*/
+@property(nonatomic, class, readonly) UIColor * textLoyaltyColor;
 
 /**
  * The `textErrorColor` dynamic color from the Backpack palette.
