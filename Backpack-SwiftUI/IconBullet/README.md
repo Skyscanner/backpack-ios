@@ -3,7 +3,7 @@
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKIconBullet.html)
 [![view on Github](https://img.shields.io/badge/Source%20code-GitHub-lightgrey)](https://github.com/Skyscanner/backpack-ios/tree/main/Backpack-SwiftUI/IconBullet)
 
-Icon Bullet renders a single icon inside a filled circular container, in one of three sizes and three color types.
+Icon Bullet renders a single icon inside a filled circular container, in one of four sizes and three color types.
 
 ## Default
 
@@ -13,7 +13,7 @@ Icon Bullet renders a single icon inside a filled circular container, in one of 
 
 ## Usage
 
-If you don't specify a `.iconBulletStyle(<style>)` and a `.iconBulletSize(<size>)` it will use the `.loyalty` style and the `.small` size.
+If you don't specify a `.iconBulletStyle(<style>)` and a `.iconBulletSize(<size>)` it will use the `.loyalty` style and the `.xsmall` size.
 
 ```swift
 import Backpack_SwiftUI
@@ -33,7 +33,8 @@ BPKIconBullet(.trendDown)
 - `.brand`
 - `.loyalty`
                    
-and three sizes:
+and four sizes:
+- `.xsmall`
 - `.small`
 - `.medium`
 - `.large`

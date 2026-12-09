@@ -22,9 +22,10 @@ import Backpack_Common
 public struct BPKIconBullet: View {
     private let icon: BPKIcon
     private var style: BPKIconBullet.Style = .loyalty
-    private var size: BPKIconBullet.Size = .small
+    private var size: BPKIconBullet.Size = .xsmall
     
-    @ScaledMetric private var scaledSmallDimension: CGFloat = 16
+    @ScaledMetric private var scaledXsmallDimension: CGFloat = 16
+    @ScaledMetric private var scaledSmallDimension: CGFloat = 24
     @ScaledMetric private var scaledMediumDimension: CGFloat = 32
     @ScaledMetric private var scaledLargeDimension: CGFloat = 48
 
@@ -33,11 +34,14 @@ public struct BPKIconBullet: View {
     }
 
     private var dimension: CGFloat {
-        let smallDimension: CGFloat = 16
+        let xsmallDimension: CGFloat = 16
+        let smallDimension: CGFloat = 24
         let mediumDimension: CGFloat = 32
         let largeDimension: CGFloat = 48
 
         switch size {
+        case .xsmall:
+            return BPKFont.enableDynamicType ? scaledXsmallDimension : xsmallDimension
         case .small:
             return BPKFont.enableDynamicType ? scaledSmallDimension : smallDimension
         case .medium:

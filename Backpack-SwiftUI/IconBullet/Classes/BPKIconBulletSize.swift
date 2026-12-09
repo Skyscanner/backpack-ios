@@ -18,6 +18,6 @@
 
 extension BPKIconBullet {
     public enum Size {
-        case small, medium, large
+        case xsmall, small, medium, large
     }
 }
