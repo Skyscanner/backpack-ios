@@ -36,6 +36,11 @@
 
 
 
++ (UIColor *)borderLoyaltyColor {
+    return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
+                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+}
+
 + (UIColor *)canvasColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:1.000 green:1.000 blue:1.000 alpha:1] 
                                           darkVariant:[UIColor colorWithRed:0.004 green:0.035 blue:0.075 alpha:1]];
@@ -61,9 +66,14 @@
                                           darkVariant:[UIColor colorWithRed:0.020 green:0.255 blue:0.518 alpha:1]];
 }
 
++ (UIColor *)coreLoyaltyColor {
+    return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
+                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+}
+
 + (UIColor *)statusLoyaltySpotColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
-                                          darkVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
 }
 
 + (UIColor *)statusSuccessSpotColor {
@@ -114,6 +124,11 @@
 + (UIColor *)surfaceContrastColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.020 green:0.125 blue:0.235 alpha:1] 
                                           darkVariant:[UIColor colorWithRed:0.004 green:0.035 blue:0.075 alpha:1]];
+}
+
++ (UIColor *)surfaceLoyaltyColor {
+    return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
+                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
 }
 
 + (UIColor *)surfaceElevatedColor {
@@ -179,6 +194,11 @@
 + (UIColor *)textSuccessColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.047 green:0.514 blue:0.541 alpha:1] 
                                           darkVariant:[UIColor colorWithRed:0.384 green:0.945 blue:0.776 alpha:1]];
+}
+
++ (UIColor *)textLoyaltyColor {
+    return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
+                                          darkVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1]];
 }
 
 + (UIColor *)textErrorColor {

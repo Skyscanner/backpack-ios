@@ -54,6 +54,12 @@ internal extension BPKColor {
         lightVariant: UIColor(red: 0.937, green: 0.953, blue: 0.973, alpha: 1),
         darkVariant: UIColor(red: 0.141, green: 0.200, blue: 0.275, alpha: 1))
 
+    /// The `badgeBackgroundLoyaltyColor` internal color.
+    
+    static let badgeBackgroundLoyaltyColor = BPKColor.dynamicColor(
+        lightVariant: UIColor(red: 0.788, green: 0.988, blue: 0.439, alpha: 1),
+        darkVariant: UIColor(red: 0.722, green: 0.929, blue: 0.361, alpha: 1))
+
     /// The `infoBannerDefaultColor` internal color.
     
     static let infoBannerDefaultColor = BPKColor.dynamicColor(
@@ -240,6 +246,12 @@ internal extension BPKColor {
         lightVariant: UIColor(red: 0.008, green: 0.302, blue: 0.686, alpha: 1),
         darkVariant: UIColor(red: 0.820, green: 0.969, blue: 1.000, alpha: 1))
 
+    /// The `buttonLoyaltyPressedBackgroundColor` internal color.
+    
+    static let buttonLoyaltyPressedBackgroundColor = BPKColor.dynamicColor(
+        lightVariant: UIColor(red: 0.655, green: 0.784, blue: 0.424, alpha: 1),
+        darkVariant: UIColor(red: 0.655, green: 0.784, blue: 0.424, alpha: 1))
+
     /// The `buttonPrimaryOnLightDisabledBackgroundColor` internal color.
     
     static let buttonPrimaryOnLightDisabledBackgroundColor = BPKColor.dynamicColor(
@@ -275,6 +287,12 @@ internal extension BPKColor {
     static let buttonPrimaryOnDarkDisabledBackgroundColor = BPKColor.dynamicColor(
         lightVariant: UIColor(red: 0.878, green: 0.894, blue: 0.914, alpha: 1),
         darkVariant: UIColor(red: 0.043, green: 0.071, blue: 0.114, alpha: 1))
+
+    /// The `buttonLoyaltyNormalBackgroundColor` internal color.
+    
+    static let buttonLoyaltyNormalBackgroundColor = BPKColor.dynamicColor(
+        lightVariant: UIColor(red: 0.788, green: 0.988, blue: 0.439, alpha: 1),
+        darkVariant: UIColor(red: 0.722, green: 0.929, blue: 0.361, alpha: 1))
 
     /// The `buttonLinkOnDarkPressedForegroundColor` internal color.
     

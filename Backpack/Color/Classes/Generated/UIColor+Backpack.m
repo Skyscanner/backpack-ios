@@ -26,6 +26,10 @@
 
 
 
++ (UIColor *)bpk_borderLoyaltyColor {
+    return BPKColor.borderLoyaltyColor;
+}
+
 + (UIColor *)bpk_canvasColor {
     return BPKColor.canvasColor;
 }
@@ -44,6 +48,10 @@
 
 + (UIColor *)bpk_corePrimaryColor {
     return BPKColor.corePrimaryColor;
+}
+
++ (UIColor *)bpk_coreLoyaltyColor {
+    return BPKColor.coreLoyaltyColor;
 }
 
 + (UIColor *)bpk_statusLoyaltySpotColor {
@@ -88,6 +96,10 @@
 
 + (UIColor *)bpk_surfaceContrastColor {
     return BPKColor.surfaceContrastColor;
+}
+
++ (UIColor *)bpk_surfaceLoyaltyColor {
+    return BPKColor.surfaceLoyaltyColor;
 }
 
 + (UIColor *)bpk_surfaceElevatedColor {
@@ -140,6 +152,10 @@
 
 + (UIColor *)bpk_textSuccessColor {
     return BPKColor.textSuccessColor;
+}
+
++ (UIColor *)bpk_textLoyaltyColor {
+    return BPKColor.textLoyaltyColor;
 }
 
 + (UIColor *)bpk_textErrorColor {
