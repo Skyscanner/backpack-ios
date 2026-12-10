@@ -34,7 +34,7 @@
 
 + (UIColor *)internalBadgeBackgroundLoyaltyColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1]
-                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.769 green:0.922 blue:0.498 alpha:1]];
 }
 
 
@@ -225,7 +225,7 @@
 
 
 + (UIColor *)internalButtonLoyaltyPressedBackgroundColor {
-    return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.655 green:0.784 blue:0.424 alpha:1]
+    return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]
                                           darkVariant:[UIColor colorWithRed:0.655 green:0.784 blue:0.424 alpha:1]];
 }
 
@@ -268,7 +268,7 @@
 
 + (UIColor *)internalButtonLoyaltyNormalBackgroundColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1]
-                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.769 green:0.922 blue:0.498 alpha:1]];
 }
 
 

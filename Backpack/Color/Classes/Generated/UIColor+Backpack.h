@@ -45,7 +45,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * The `borderLoyaltyColor` dynamic color from the Backpack palette.
  *
- * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #c4eb7fff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * bpk_borderLoyaltyColor;
 
@@ -87,14 +87,14 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * The `coreLoyaltyColor` dynamic color from the Backpack palette.
  *
- * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #c4eb7fff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * bpk_coreLoyaltyColor;
 
 /**
  * The `statusLoyaltySpotColor` dynamic color from the Backpack palette.
  *
- * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #c4eb7fff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * bpk_statusLoyaltySpotColor;
 
@@ -171,7 +171,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * The `surfaceLoyaltyColor` dynamic color from the Backpack palette.
  *
- * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #b8ed5cff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
+ * <div style="width: 100px; height: 100px; background-color: #c9fc70ff; background: linear-gradient(0.375turn, #c9fc70ff 49%, #c4eb7fff 50%); box-shadow: 0px 1px 3px 0px rgba(37,32,31,.3); border-radius: 6px;"></div>
 */
 @property(nonatomic, class, readonly) UIColor * bpk_surfaceLoyaltyColor;
 
