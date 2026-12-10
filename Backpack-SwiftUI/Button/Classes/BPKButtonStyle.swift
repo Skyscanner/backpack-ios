@@ -47,5 +47,8 @@ extension BPKButton {
         
         /// Link on Dark button style, suitable for use on dark coloured backgrounds.
         case linkOnDark
+        
+        /// Loyalty button style, suitable for loyalty-related actions and branding contexts.
+        case loyalty
     }
 }
