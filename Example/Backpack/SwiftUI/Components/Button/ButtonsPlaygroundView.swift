@@ -87,6 +87,7 @@ struct ButtonsPlaygroundView: View {
             Text("Secondary On Contrast").tag(BPKButton.Style.secondaryOnContrast)
             Text("Link").tag(BPKButton.Style.link)
             Text("Link On Dark").tag(BPKButton.Style.linkOnDark)
+            Text("Loyalty").tag(BPKButton.Style.loyalty)
         }
         .pickerStyle(.inline)
     }

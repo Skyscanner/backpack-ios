@@ -100,6 +100,12 @@ class BPKButtonTests: XCTestCase {
         )
     }
     
+    func testLoyalty() {
+        assertSnapshot(
+            allStates(for: .loyalty)
+        )
+    }
+    
     func testAccessibilityDynamicType() {
         let sut = BPKButton("Search all our flights today, because why would you wait for tomorrow!", action: {})
         assertA11ySnapshot(sut, customHeight: 500)

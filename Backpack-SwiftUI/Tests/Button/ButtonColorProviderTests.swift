@@ -80,6 +80,12 @@ class ButtonColorProviderTests: XCTestCase {
         let colorSet = sut.colorSet(forStyle: .secondaryOnContrast)
         XCTAssertTrue(colorSet is SecondaryOnContrastBPKButtonColorSet)
     }
+    
+    func testLoyaltyReturnsloyaltyColors() {
+        let sut = DefaultButtonColorSetFactory()
+        let colorSet = sut.colorSet(forStyle: .loyalty)
+        XCTAssertTrue(colorSet is LoyaltyBPKButtonColorSet)
+    }
 
     func test_whenSecondaryButtonIsPressedOrLoading_thenPreservesExistingIOSColors() {
         // Given
