@@ -38,7 +38,7 @@ public extension BPKColor {
     /// The `borderLoyaltyColor` dynamic color from the Backpack palette.
     
     static let borderLoyaltyColor = BPKColor(red: 0.788, green: 0.988, blue: 0.439, alpha: 1)
-        .darkVariant(BPKColor(red: 0.722, green: 0.929, blue: 0.361, alpha: 1))
+        .darkVariant(BPKColor(red: 0.769, green: 0.922, blue: 0.498, alpha: 1))
 
     /// The `canvasColor` dynamic color from the Backpack palette.
     
@@ -68,12 +68,12 @@ public extension BPKColor {
     /// The `coreLoyaltyColor` dynamic color from the Backpack palette.
     
     static let coreLoyaltyColor = BPKColor(red: 0.788, green: 0.988, blue: 0.439, alpha: 1)
-        .darkVariant(BPKColor(red: 0.722, green: 0.929, blue: 0.361, alpha: 1))
+        .darkVariant(BPKColor(red: 0.769, green: 0.922, blue: 0.498, alpha: 1))
 
     /// The `statusLoyaltySpotColor` dynamic color from the Backpack palette.
     
     static let statusLoyaltySpotColor = BPKColor(red: 0.788, green: 0.988, blue: 0.439, alpha: 1)
-        .darkVariant(BPKColor(red: 0.722, green: 0.929, blue: 0.361, alpha: 1))
+        .darkVariant(BPKColor(red: 0.769, green: 0.922, blue: 0.498, alpha: 1))
 
     /// The `statusSuccessSpotColor` dynamic color from the Backpack palette.
     
@@ -128,7 +128,7 @@ public extension BPKColor {
     /// The `surfaceLoyaltyColor` dynamic color from the Backpack palette.
     
     static let surfaceLoyaltyColor = BPKColor(red: 0.788, green: 0.988, blue: 0.439, alpha: 1)
-        .darkVariant(BPKColor(red: 0.722, green: 0.929, blue: 0.361, alpha: 1))
+        .darkVariant(BPKColor(red: 0.769, green: 0.922, blue: 0.498, alpha: 1))
 
     /// The `surfaceElevatedColor` dynamic color from the Backpack palette.
     

@@ -38,7 +38,7 @@
 
 + (UIColor *)borderLoyaltyColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
-                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.769 green:0.922 blue:0.498 alpha:1]];
 }
 
 + (UIColor *)canvasColor {
@@ -68,12 +68,12 @@
 
 + (UIColor *)coreLoyaltyColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
-                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.769 green:0.922 blue:0.498 alpha:1]];
 }
 
 + (UIColor *)statusLoyaltySpotColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
-                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.769 green:0.922 blue:0.498 alpha:1]];
 }
 
 + (UIColor *)statusSuccessSpotColor {
@@ -128,7 +128,7 @@
 
 + (UIColor *)surfaceLoyaltyColor {
     return [[self class] dynamicColorWithLightVariant:[UIColor colorWithRed:0.788 green:0.988 blue:0.439 alpha:1] 
-                                          darkVariant:[UIColor colorWithRed:0.722 green:0.929 blue:0.361 alpha:1]];
+                                          darkVariant:[UIColor colorWithRed:0.769 green:0.922 blue:0.498 alpha:1]];
 }
 
 + (UIColor *)surfaceElevatedColor {
