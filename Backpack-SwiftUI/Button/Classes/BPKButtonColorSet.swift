@@ -163,9 +163,9 @@ struct PrimaryOnLightBPKButtonColorSet: BPKButtonColorSet {
 
 struct LoyaltyBPKButtonColorSet: BPKButtonColorSet {
     var regular = BPKButtonColors(background: .buttonLoyaltyNormalBackgroundColor, foreground: .textOnLightColor)
-    var highlighted: BPKButtonColors = BPKButtonColors(background: .buttonLoyaltyPressedBackgroundColor, foreground: .textOnLightColor)
+    var highlighted = BPKButtonColors(background: .buttonLoyaltyPressedBackgroundColor, foreground: .textOnLightColor)
     var disabled = BPKButtonColors(background: .buttonDisabledBackgroundColor, foreground: .textDisabledColor)
-    var loading = BPKButtonColors(background: .buttonLoyaltyNormalBackgroundColor, foreground: .textOnLightColor)
+    var loading: BPKButtonColors { regular }
     
     init() {}
 }

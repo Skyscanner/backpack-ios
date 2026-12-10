@@ -99,7 +99,7 @@ class BPKButtonTests: XCTestCase {
                 .background(.canvasContrastColor)
         )
     }
-    
+
     func testLoyalty() {
         assertSnapshot(
             allStates(for: .loyalty)
