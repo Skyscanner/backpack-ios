@@ -55,13 +55,8 @@ public struct BPKIconBullet: View {
         dimension / 2
     }
     
-    @ViewBuilder
     private var iconView: some View {
-        if let iconSize = size.iconSize {
-            BPKIconView(icon, size: iconSize)
-        } else {
-            BPKIconView(icon, size: .small).overrideDimension(iconDimension)
-        }
+        BPKIconView(icon, size: size.iconAssetSize).overrideDimension(iconDimension)
     }
 
     public var body: some View {
