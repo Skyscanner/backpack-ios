@@ -43,9 +43,25 @@ struct BadgeExampleVIew: View {
                     makeBadgeRow(text: "Outline", icon: .tickCircle, style: .outline, background: .corePrimaryColor)
                     makeBadgeRow(text: "Brand", icon: .priceTag, style: .brand)
                     makeBadgeRow(text: "Loyalty", icon: .informationCircle, style: .loyalty)
+                    roundedBadgesSection
                 }
             }
         }
+    }
+
+    private var roundedBadgesSection: some View {
+        VStack(alignment: .leading, spacing: BPKSpacing.md.value) {
+            ForEach([BPKBadgeRounded.Style.inverse, .loyalty], id: \.self) { style in
+                HStack(spacing: BPKSpacing.md.value) {
+                    BPKBadgeRounded("£80")
+                        .badgeRoundedStyle(style)
+                    BPKBadgeRounded("£80", icon: .trendDown)
+                        .badgeRoundedStyle(style)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
     }
 
     private func makeBadgeRow(

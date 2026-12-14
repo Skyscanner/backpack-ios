@@ -62,3 +62,25 @@ BPKBadge("Hello World")
 - `.destructive` uses `.exclamation`
 
 Passing an explicit `icon` overrides the automatically selected icon.
+
+## Rounded badge
+
+`BPKBadgeRounded` is a pill shaped badge with its own design, separate from `BPKBadge`. It shows one line of text and an optional leading icon displayed in a circle.
+
+```swift
+import Backpack_SwiftUI
+
+BPKBadgeRounded("£80")
+
+BPKBadgeRounded("£80", icon: .trendDown)
+    .badgeRoundedStyle(.loyalty)
+```
+
+If you don't specify a `.badgeRoundedStyle(<style>)` it will use the `.inverse` style.
+
+### Available styles
+
+`BPKBadgeRounded` supports two styles:
+
+- `.inverse`
+- `.loyalty`
