@@ -48,6 +48,7 @@ struct DefaultButtonColorSetFactory: ButtonColorSetFactory {
         case .linkOnDark: return LinkOnDarkBPKButtonColorSet()
         case .primaryOnDark: return PrimaryOnDarkBPKButtonColorSet()
         case .primaryOnLight: return PrimaryOnLightBPKButtonColorSet()
+        case .loyalty: return LoyaltyBPKButtonColorSet()
         }
     }
 }

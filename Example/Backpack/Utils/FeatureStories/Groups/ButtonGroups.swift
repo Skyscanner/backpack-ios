@@ -81,7 +81,8 @@ struct ButtonGroupsProvider {
                 presentable("Link", view: ButtonsExampleView(style: .link)),
                 presentable("Link On Dark", view: ButtonsExampleView(style: .linkOnDark)),
                 presentable("Primary On Dark", view: ButtonsExampleView(style: .primaryOnDark)),
-                presentable("Primary On Light", view: ButtonsExampleView(style: .primaryOnLight))
+                presentable("Primary On Light", view: ButtonsExampleView(style: .primaryOnLight)),
+                presentable("Loyalty", view: ButtonsExampleView(style: .loyalty))
             ]
         ).groups()
     }
