@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Horizontal navigation"
+---
+
 # Backpack/HorizontalNavigation
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKHorizontalNavigation.html)
@@ -7,25 +12,25 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-horizontal-navigation___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-horizontal-navigation___default_dm.png" alt="" width="375" /> |
 
 ## Small
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___small_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___small_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-horizontal-navigation___small_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-horizontal-navigation___small_dm.png" alt="" width="375" /> |
 
 ## With icons
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___with-icons_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___with-icons_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-horizontal-navigation___with-icons_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-horizontal-navigation___with-icons_dm.png" alt="" width="375" /> |
 
 ## With no line
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___without-underline_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-horizontal-navigation___without-underline_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-horizontal-navigation___without-underline_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-horizontal-navigation___without-underline_dm.png" alt="" width="375" /> |
 
 ## Usage
 

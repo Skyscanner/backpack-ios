@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Rating"
+---
+
 # Backpack/Rating
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKRating.html)
@@ -7,9 +12,9 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-rating___with-title-text_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-rating___with-title-text_dm.png" alt="" width="375" /> |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-rating___with-custom-title-view-star-rating_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-rating___with-custom-title-view-star-rating_dm.png" alt="" width="375" /> |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-rating___with-custom-title-view-image-view_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-rating___with-custom-title-view-image-view_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-rating___with-title-text_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-rating___with-title-text_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-rating___with-custom-title-view-star-rating_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-rating___with-custom-title-view-star-rating_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-rating___with-custom-title-view-image-view_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-rating___with-custom-title-view-image-view_dm.png" alt="" width="375" /> |
 
 
 ## Usage

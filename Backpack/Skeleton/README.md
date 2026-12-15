@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Skeleton"
+---
+
 # Backpack/Skeleton
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKSkeleton.html)
@@ -7,7 +12,7 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-skeleton___all_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-skeleton___all_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-skeleton___all_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-skeleton___all_dm.png" alt="" width="375" /> |
 
 ## Usage
 

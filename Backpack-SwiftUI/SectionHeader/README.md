@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Section header"
+---
+
 # Section Header
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKSectionHeader.html)
@@ -7,13 +12,13 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_section-header___default_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_section-header___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_section-header___default_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_section-header___default_dm.png" alt="" width="375" /> |
 
 ## On Dark
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_section-header___on-dark_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_section-header___on-dark_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_section-header___on-dark_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_section-header___on-dark_dm.png" alt="" width="375" /> |
 
 ## Usage
 

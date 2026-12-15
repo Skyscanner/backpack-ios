@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "DynamicLayout"
+---
+
 # Backpack-SwiftUI/DynamicLayout
 
 ## Overview
@@ -51,7 +56,7 @@ BPKDynamicTypeLayout {
 
 ### Demo
 
-<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/f1840efd1bf0e12db17ba941a5c56d8337476f95/Backpack-SwiftUI/Tests/DynamicStack/__Snapshots__/BPKDynamicStackTests/test_dynamicTypeStack_accessibility.a11y.png" alt="" width="375" />
+<img src="../../screenshots/swiftui-dynamic-layout-accessibility.png" alt="" width="375" />
 
 
 ### With layout parameters

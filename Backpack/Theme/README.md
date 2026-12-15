@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Theme"
+---
+
 # Backpack Themes
 
 ## Usage

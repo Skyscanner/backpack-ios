@@ -1,0 +1,43 @@
+name: Lint component documentation
+
+on:
+  pull_request:
+    paths:
+      - 'Backpack-SwiftUI/**'
+      - 'Backpack/**'
+      - 'screenshots/**'
+      - '.github/workflows/docs-lint.yml'
+      - '.github/workflows/supernova-destinations.yml'
+      - '.github/workflows/release.yml'
+
+permissions: {}
+
+jobs:
+  Lint:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Backpack-SwiftUI
+            Backpack
+            screenshots
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          registry-url: https://artifactory.skyscannertools.net/artifactory/api/npm/npm/
+          package-manager-cache: false
+      - name: Configure Artifactory dependency access
+        uses: Skyscanner/configure-artifactory-credentials@eca4a04b8834bad955b9f33cb1a4ad1a6393f268
+      - name: Lint component documentation
+        run: >-
+          npm exec --yes --ignore-scripts --package=@skyscanner-internal/mobile-supernova-tools@1.0.2 --
+          mobile-supernova-tools lint
+          --source Backpack-SwiftUI=SwiftUI --source Backpack=UIKit
+          --asset-root Backpack-SwiftUI --asset-root Backpack --asset-root screenshots

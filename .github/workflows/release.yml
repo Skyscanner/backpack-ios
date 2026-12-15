@@ -3,6 +3,7 @@ name: release
 on:
   release:
     types: [ published ]
+  workflow_dispatch:
 
 defaults:
   run:
@@ -57,8 +58,94 @@ jobs:
         publish_branch: main
 
   SupernovaPublish:
+    if: github.event_name == 'release'
     runs-on: ubuntu-22.04
     environment: Publishing
+    timeout-minutes: 15
+    concurrency:
+      group: backpack-supernova-docs
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      id-token: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Backpack-SwiftUI
+            Backpack
+            screenshots
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          registry-url: https://artifactory.skyscannertools.net/artifactory/api/npm/npm/
+          package-manager-cache: false
+      - name: Configure Artifactory dependency access
+        uses: Skyscanner/configure-artifactory-credentials@eca4a04b8834bad955b9f33cb1a4ad1a6393f268
+      - name: Import iOS documentation and images to Supernova
+        id: supernova_import
+        run: >-
+          npm exec --yes --ignore-scripts --package=@skyscanner-internal/mobile-supernova-tools@1.0.2 --
+          mobile-supernova-tools import
+          --source Backpack-SwiftUI=SwiftUI --source Backpack=UIKit
+          --asset-root Backpack-SwiftUI --asset-root Backpack --asset-root screenshots
+          --asset-prefix backpack-ios --repository "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPERNOVA_API_KEY: ${{ secrets.SUPERNOVA_API_KEY }}
+          SUPERNOVA_DESIGN_SYSTEM_ID: ${{ secrets.SUPERNOVA_DESIGN_SYSTEM_ID }}
+
+  SupernovaImportSmoke:
+    if: github.event_name == 'workflow_dispatch'
+    name: Test Supernova draft import
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    environment: Publishing
+    concurrency:
+      group: backpack-supernova-docs
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            Backpack-SwiftUI
+            Backpack
+            screenshots
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          registry-url: https://artifactory.skyscannertools.net/artifactory/api/npm/npm/
+          package-manager-cache: false
+      - name: Configure Artifactory dependency access
+        uses: Skyscanner/configure-artifactory-credentials@eca4a04b8834bad955b9f33cb1a4ad1a6393f268
+      - name: Import Markdown and images to the shared draft
+        id: supernova_import_smoke
+        run: >-
+          npm exec --yes --ignore-scripts --package=@skyscanner-internal/mobile-supernova-tools@1.0.2 --
+          mobile-supernova-tools import
+          --source Backpack-SwiftUI=SwiftUI --source Backpack=UIKit
+          --asset-root Backpack-SwiftUI --asset-root Backpack --asset-root screenshots
+          --asset-prefix backpack-ios --repository "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPERNOVA_API_KEY: ${{ secrets.SUPERNOVA_API_KEY }}
+          SUPERNOVA_DESIGN_SYSTEM_ID: ${{ secrets.SUPERNOVA_DESIGN_SYSTEM_ID }}
+      - name: Verify a non-empty draft import
+        run: |
+          test "$IMPORTED_COUNT" -gt 0
+          echo "Imported $IMPORTED_COUNT documents into the shared draft. Site publication was not run."
+        env:
+          IMPORTED_COUNT: ${{ steps.supernova_import_smoke.outputs.imported_count }}
       - name: Update Supernova docs
-        run: npx @supernovaio/cli publish-documentation --apiKey=${{ secrets.SUPERNOVA_API_KEY }} --designSystemId=${{ secrets.SUPERNOVA_DESIGN_SYSTEM_ID }}
+        if: steps.supernova_import.outputs.imported_count > 0
+        run: npx --yes @supernovaio/cli@2.4.0 publish-documentation --apiKey="$SUPERNOVA_API_KEY" --designSystemId="$SUPERNOVA_DESIGN_SYSTEM_ID" --awaitPublishJob
+        env:
+          SUPERNOVA_API_KEY: ${{ secrets.SUPERNOVA_API_KEY }}
+          SUPERNOVA_DESIGN_SYSTEM_ID: ${{ secrets.SUPERNOVA_DESIGN_SYSTEM_ID }}

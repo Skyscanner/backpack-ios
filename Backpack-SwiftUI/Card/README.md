@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Card"
+---
+
 #  Backpack-SwiftUI/Card
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKCard.html)
@@ -7,16 +12,16 @@
 ### `BPKCard`
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card___default_dm.png" alt="" width="375" /> |
 ### `BPKDividedCard`
 | Day | Night |
 | --- | ----- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_divided-card___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_divided-card___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_divided-card___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_divided-card___default_dm.png" alt="" width="375" /> |
 
 ### `BPKCardWrapper`
 | Day | Night |
 | --- | ----- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-wrapper___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-wrapper___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-wrapper___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-wrapper___default_dm.png" alt="" width="375" /> |
 
 ## Usage
 

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Duration"
+---
+
 # Backpack Duration tokens
 
 ## Usage

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Field Set"
+---
+
 #  Backpack-SwiftUI/BannerAlert
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKFieldSet.html)
@@ -7,13 +12,13 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_field-set___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_field-set___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_field-set___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_field-set___default_dm.png" alt="" width="375" /> |
 
 ## Error
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_field-set___error_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_field-set___error_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_field-set___error_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_field-set___error_dm.png" alt="" width="375" /> |
 
 # Usage
 

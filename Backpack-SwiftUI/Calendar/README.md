@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Calendar"
+---
+
 # Backpack-SwiftUI/Calendar
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKCalendar.html)
@@ -7,13 +12,13 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_calendar___range_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_calendar___range_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_calendar___range_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_calendar___range_dm.png" alt="" width="375" /> |
 
 ## Single selection
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_calendar___single_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_calendar___single_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_calendar___single_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_calendar___single_dm.png" alt="" width="375" /> |
  
 ## Usage
 
@@ -97,7 +102,7 @@ BPKCalendar(
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_calendar___highlighted_dates_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_calendar___highlighted_dates_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_calendar___highlighted_dates_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_calendar___highlighted_dates_dm.png" alt="" width="375" /> |
 
 It's possible to display and highlight some of days in the calendar. They would be in circles. These days could be outside the valid range, in that case the calendar would show whatever is earlier (the first highlightdd date or the lower bound of the valid range). If a highlighted date was selected, then it's going to be a circled and filled cell at the same time.
 

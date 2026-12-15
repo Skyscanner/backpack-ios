@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "TabBarController"
+---
+
 # Backpack/TabBarController
 
 ## Usage

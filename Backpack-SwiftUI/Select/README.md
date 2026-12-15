@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Select"
+---
+
 #  Backpack-SwiftUI/Select
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKSelect.html)
@@ -5,8 +10,8 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_select___picker_open_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_select___picker_open_dm.png" alt="" width="375" /> |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_select___picker_closed_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_select___picker_closed_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_select___picker_open_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_select___picker_open_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_select___picker_closed_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_select___picker_closed_dm.png" alt="" width="375" /> |
 
 # Usage
 

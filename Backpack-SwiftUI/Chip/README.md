@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Chip"
+---
+
 # Backpack/Chip
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Classes/BPKChip.html)
@@ -7,19 +12,19 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_chip___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_chip___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_chip___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_chip___default_dm.png" alt="" width="375" /> |
 
 ## On dark
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_chip___on-dark_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_chip___on-dark_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_chip___on-dark_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_chip___on-dark_dm.png" alt="" width="375" /> |
 
 ## On Image
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_chip___on-image_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_chip___on-image_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_chip___on-image_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_chip___on-image_dm.png" alt="" width="375" /> |
 
 ## Usage
 

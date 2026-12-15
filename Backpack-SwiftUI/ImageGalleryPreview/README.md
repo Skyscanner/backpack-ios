@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Image gallery preview"
+---
+
 # Backpack-SwiftUI/ImageGalleryPreview
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKImageGalleryPreview.html)
@@ -7,7 +12,7 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://github.com/user-attachments/assets/f99fb72b-710a-4281-9a52-6e45483246b1" alt="" width="375" /> |<img src="https://github.com/user-attachments/assets/7b9aa0cf-937c-414d-9a88-3a8b5b0a6159" alt="" width="375" /> |
+| <img src="../../screenshots/swiftui-image-gallery-preview-default-lm.png" alt="" width="375" /> |<img src="../../screenshots/swiftui-image-gallery-preview-default-dm.png" alt="" width="375" /> |
 
 
 ## Usage
@@ -34,7 +39,7 @@ func image(_ name: String) -> Image {
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_image-gallery-preview___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_image-gallery-preview___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_image-gallery-preview___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_image-gallery-preview___default_dm.png" alt="" width="375" /> |
  
 ## Usage
 

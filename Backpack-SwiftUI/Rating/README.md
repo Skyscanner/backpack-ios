@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Rating"
+---
+
 # Rating
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKRating.html)
@@ -7,13 +12,13 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_rating___with-title-text_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_rating___with-title-text_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_rating___with-title-text_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_rating___with-title-text_dm.png" alt="" width="375" /> |
 
 ## Using Title View
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_rating___with-custom-title-view-image_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_rating___with-custom-title-view-image_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_rating___with-custom-title-view-image_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_rating___with-custom-title-view-image_dm.png" alt="" width="375" /> |
 
 ## Usage
 

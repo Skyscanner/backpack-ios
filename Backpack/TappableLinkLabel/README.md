@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Link"
+---
+
 # Backpack/TappableLinkLabel
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKTappableLinkLabel.html)
@@ -7,13 +12,13 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-tappable-link-label___multiple_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-tappable-link-label___multiple_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-tappable-link-label___multiple_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-tappable-link-label___multiple_dm.png" alt="" width="375" /> |
 
 ## Alternate style
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-tappable-link-label___alternate-style_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-tappable-link-label___alternate-style_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-tappable-link-label___alternate-style_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-tappable-link-label___alternate-style_dm.png" alt="" width="375" /> |
 
 ## Usage
 

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "FlightLeg"
+---
+
 # Backpack/Flight Leg
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKRating.html)

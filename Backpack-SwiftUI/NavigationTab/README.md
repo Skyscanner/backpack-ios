@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Navigation Tab Group"
+---
+
 # Backpack-SwiftUI/NavigationTab
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKNavigationTabGroup.html)
@@ -7,13 +12,13 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navigationTab___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navigationTab___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_navigationTab___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_navigationTab___default_dm.png" alt="" width="375" /> |
 
 ## Default Vertical On Dark
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navigationTab___onDark_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navigationTab___onDark_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_navigationTab___onDark_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_navigationTab___onDark_dm.png" alt="" width="375" /> |
 
 ## Usage
 

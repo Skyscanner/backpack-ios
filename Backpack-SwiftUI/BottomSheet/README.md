@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Bottom sheet"
+---
+
 
 # Backpack-SwiftUI/Bottom sheet
 
@@ -8,26 +13,26 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___large_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___large_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_bottom-sheet___large_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_bottom-sheet___large_dm.png" alt="" width="375" /> |
 
 ## Medium Bottom Sheet
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___medium_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___medium_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_bottom-sheet___medium_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_bottom-sheet___medium_dm.png" alt="" width="375" /> |
 
  
 ## Content Fit Bottom Sheet
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___content-fit_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___content-fit_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_bottom-sheet___content-fit_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_bottom-sheet___content-fit_dm.png" alt="" width="375" /> |
 
 ## Modal Closeable Bottom Sheet
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___closable_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_bottom-sheet___closable_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_bottom-sheet___closable_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_bottom-sheet___closable_dm.png" alt="" width="375" /> |
 
 ## Usage
 

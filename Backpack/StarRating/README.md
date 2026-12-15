@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Star rating"
+---
+
 # Backpack/StarRating
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKStarRating.html)
@@ -7,7 +12,7 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-star-rating___docs_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-star-rating___docs_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-star-rating___docs_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-star-rating___docs_dm.png" alt="" width="375" /> |
 
 ## Usage
 

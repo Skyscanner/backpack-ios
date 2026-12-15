@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "TappableContainer"
+---
+
 # TappableContainer
 
 [![view on Github](https://img.shields.io/badge/Source%20code-GitHub-lightgrey)](https://github.com/Skyscanner/backpack-ios/tree/main/Backpack-SwiftUI/TappableContainer)
@@ -10,7 +15,7 @@ Wraps any SwiftUI view to make it tappable with proper accessibility support.
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_tappable-container___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_tappable-container___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_tappable-container___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_tappable-container___default_dm.png" alt="" width="375" /> |
 
 ### Usage
 

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Price"
+---
+
 # Backpack/Price
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKPrice.html)
@@ -7,19 +12,19 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-price___extraSmall_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-price___extraSmall_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-price___extraSmall_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-price___extraSmall_dm.png" alt="" width="375" /> |
 
 ## Small
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-price___small_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-price___small_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-price___small_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-price___small_dm.png" alt="" width="375" /> |
 
 ## Large
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-price___large_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-price___large_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-price___large_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-price___large_dm.png" alt="" width="375" /> |
 
 
 ## Usage

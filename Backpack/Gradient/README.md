@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Gradient"
+---
+
 # Backpack/Gradient
 
 ## Usage

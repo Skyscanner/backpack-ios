@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Navigation bar"
+---
+
 # Backpack/NavigationBar
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKNavigationBar.html)
@@ -7,31 +12,31 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___large-simple_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___large-simple_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-navigation-bar___large-simple_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-navigation-bar___large-simple_dm.png" alt="" width="375" /> |
 
 ## Large - with back button
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___large-back-button_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___large-back-button_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-navigation-bar___large-back-button_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-navigation-bar___large-back-button_dm.png" alt="" width="375" /> |
 
 ## Collapsed 
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___collapsed-simple_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___collapsed-simple_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-navigation-bar___collapsed-simple_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-navigation-bar___collapsed-simple_dm.png" alt="" width="375" /> |
 
 ## Large - with style `onImage`
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___large-onImage_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___large-onImage_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-navigation-bar___large-onImage_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-navigation-bar___large-onImage_dm.png" alt="" width="375" /> |
 
 ## Collapsed - with style `onImage`
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___collapsed-onImage_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-navigation-bar___collapsed-onImage_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-navigation-bar___collapsed-onImage_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-navigation-bar___collapsed-onImage_dm.png" alt="" width="375" /> |
 
 
 ## Usage

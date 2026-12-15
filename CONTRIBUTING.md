@@ -49,6 +49,48 @@ i.e. "CellItem"
 
 For example, add a SwiftUI component’s folder name to the `backpackSwiftUISourceDirs` array (or a UIKit component to `backpackUIKitSourceDirs`), ensuring the entry exactly matches the folder name and is inserted in alphabetical order — e.g. `"CellItem"` would go between `"Carousel"` and `"ChipGroup"` in `backpackSwiftUISourceDirs`.
 
+### Supernova documentation
+
+Component READMEs under `Backpack-SwiftUI/<component>/README.md` and
+`Backpack/<component>/README.md` are the source for the corresponding **SwiftUI**
+and **UIKit** tabs in Supernova. Each README starts with YAML frontmatter naming
+the existing shared page:
+
+```yaml
+---
+supernova:
+  page: "Button"
+---
+```
+
+The release workflow imports all component READMEs before publishing the shared
+draft. It uploads repository-local images, stores generated Markdown on the
+private `supernova-generated-docs` branch, and replaces each destination tab body
+with one Markdown block. Source READMEs are never rewritten during import.
+
+Keep screenshots repository-relative and inside `Backpack-SwiftUI`, `Backpack`,
+or `screenshots`. External linked badges are preserved. Do not use GitHub raw or
+attachment URLs for screenshots; commit the image and reference the local path.
+The importer does not create pages or tabs. Use `supernova.page` when the folder
+name differs from the existing shared page name.
+
+PR lint validates every affected README and image without Supernova access. The
+advisory destination check warns on the PR when an existing page or platform tab
+cannot be found. Releases alone upload assets, update the draft, and publish it.
+The workflows use `@skyscanner-internal/mobile-supernova-tools@1.0.2` with Node
+22 and the repository's configured SwiftUI, UIKit, and screenshot paths.
+
+To lint locally after `mshell artifactory login`:
+
+```bash
+npm exec --yes --ignore-scripts \
+  --registry=https://artifactory.skyscannertools.net/artifactory/api/npm/npm/ \
+  --package=@skyscanner-internal/mobile-supernova-tools@1.0.2 -- \
+  mobile-supernova-tools lint \
+  --source Backpack-SwiftUI=SwiftUI --source Backpack=UIKit \
+  --asset-root Backpack-SwiftUI --asset-root Backpack --asset-root screenshots
+```
+
 ### Design
 
 Figma is the preferred format for non-technical folks. We’d appreciate if you could provide an exact match of your component in Figma format together with examples for each state e.g. disabled, expanded etc.

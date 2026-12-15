@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Radio"
+---
+
 # Backpack-SwiftUI/Radio
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKRadio.html)
@@ -7,7 +12,7 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_radio___default_lm.png" alt="Radio in light mode" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_radio___default_dm.png" alt="Radio in dark mode" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_radio___default_lm.png" alt="Radio in light mode" width="375" /> | <img src="../../screenshots/iPhone-swiftui_radio___default_dm.png" alt="Radio in dark mode" width="375" /> |
 
 ## Usage
 

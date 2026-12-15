@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Spacing"
+---
+
 # Backpack/Spacing
 
 ## Usage

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Blur"
+---
+
 # Blur Effects
 
 [![SwiftUI Compatibility](https://img.shields.io/badge/SwiftUI-Compatible-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BlurEffects.html)
@@ -7,7 +12,7 @@
 
 | Uniform | Metal Progressive Blur |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_blur-uniform___default_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_blur-progessive___default_lm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_blur-uniform___default_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_blur-progessive___default_lm.png" alt="" width="375" /> |
 
 ## Usage
 

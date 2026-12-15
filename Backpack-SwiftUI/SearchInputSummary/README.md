@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Search Input Summary"
+---
+
 #  Backpack-SwiftUI/SearchInputSummary
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKSearchInputSummary.html)
@@ -5,12 +10,12 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_search-input-summary___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_search-input-summary___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_search-input-summary___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_search-input-summary___default_dm.png" alt="" width="375" /> |
 
 # Docking
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_docking-input-summary___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_docking-input-summary___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_docking-input-summary___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_docking-input-summary___default_dm.png" alt="" width="375" /> |
 
 # Basic Usage
 

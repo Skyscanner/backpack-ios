@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "TextArea"
+---
+
 # Backpack-SwiftUI/BPKTextArea
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKTextArea.html)
@@ -7,7 +12,7 @@
 
 | Day                                                                                                                                                   | Night                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text-area___default_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text-area___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_text-area___default_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_text-area___default_dm.png" alt="" width="375" /> |
 
 # Usage
 

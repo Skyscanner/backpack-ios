@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Text"
+---
+
 #  Backpack-SwiftUI/Text
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKText.html)
@@ -7,19 +12,19 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text___body_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text___body_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_text___body_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_text___body_dm.png" alt="" width="375" /> |
 
 ## Heading
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text___heading_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text___heading_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_text___heading_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_text___heading_dm.png" alt="" width="375" /> |
 
 ## Hero
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text___hero_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_text___hero_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_text___hero_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_text___hero_dm.png" alt="" width="375" /> |
 
 ## Usage
 

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Color"
+---
+
 # Backpack Color tokens
 
 ## Usage

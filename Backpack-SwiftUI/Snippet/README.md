@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Snippet"
+---
+
 # Snippet
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKSnippet.html)
@@ -7,19 +12,19 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_snippet___landscape_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_snippet___landscape_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_snippet___landscape_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_snippet___landscape_dm.png" alt="" width="375" /> |
 
 ## Square
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_snippet___square_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_snippet___square_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_snippet___square_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_snippet___square_dm.png" alt="" width="375" /> |
 
 ## Portrait
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_snippet___portrait_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_snippet___portrait_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_snippet___portrait_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_snippet___portrait_dm.png" alt="" width="375" /> |
 
 ## Usage
 

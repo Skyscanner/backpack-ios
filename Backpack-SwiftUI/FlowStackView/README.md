@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "FlowStackView"
+---
+
 # Backpack-SwiftUI/FlowStackView
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKFlowStackView.html)

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Button"
+---
+
 # Backpack/Button
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKButton.html)
@@ -7,55 +12,55 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___primary_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___primary_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___primary_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___primary_dm.png" alt="" width="375" /> |
 
 ## Primary On Light
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___primaryOnLight_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___primaryOnLight_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___primaryOnLight_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___primaryOnLight_dm.png" alt="" width="375" /> |
 
 ## Primary On Dark
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___primaryOnDark_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___primaryOnDark_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___primaryOnDark_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___primaryOnDark_dm.png" alt="" width="375" /> |
 
 ## Secondary
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___secondary_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___secondary_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___secondary_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___secondary_dm.png" alt="" width="375" /> |
 
 ## Secondary On Dark
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___secondaryOnDark_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___secondaryOnDark_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___secondaryOnDark_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___secondaryOnDark_dm.png" alt="" width="375" /> |
 
 ## Destructive
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___destructive_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___destructive_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___destructive_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___destructive_dm.png" alt="" width="375" /> |
 
 ## Featured
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___featured_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___featured_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___featured_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___featured_dm.png" alt="" width="375" /> |
 
 ## Link
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___link_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___link_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___link_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___link_dm.png" alt="" width="375" /> |
 
 ## Link On Dark
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___linkOnDark_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-button___linkOnDark_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-button___linkOnDark_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-button___linkOnDark_dm.png" alt="" width="375" /> |
 
 ## Usage
 

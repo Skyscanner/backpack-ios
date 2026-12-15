@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "BorderWidth"
+---
+
 # Backpack/BorderWidth
 
 ## Usage

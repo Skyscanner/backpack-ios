@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Card"
+---
+
 # Backpack/Card
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/uikit/Classes/BPKCard.html)
@@ -7,67 +12,67 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___default_dm.png" alt="" width="375" /> |
 
 ## Selected
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___selected_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___selected_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___selected_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___selected_dm.png" alt="" width="375" /> |
 
 ## Large corner style
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___corner-style-large_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___corner-style-large_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___corner-style-large_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___corner-style-large_dm.png" alt="" width="375" /> |
 
 ## Without padding
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___without-padding_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___without-padding_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___without-padding_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___without-padding_dm.png" alt="" width="375" /> |
 
 ## With divider
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___with-divider_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___with-divider_dm.png" alt="" width="375" /> |
 
 ## With divider arranged vertically
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider-arranged-vertically_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider-arranged-vertically_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___with-divider-arranged-vertically_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___with-divider-arranged-vertically_dm.png" alt="" width="375" /> |
 
 ## With divider and without padding
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider-without-padding_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider-without-padding_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___with-divider-without-padding_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___with-divider-without-padding_dm.png" alt="" width="375" /> |
 
 ## With divider and with large corner style
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider-and-corner-style-large_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-divider-and-corner-style-large_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___with-divider-and-corner-style-large_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___with-divider-and-corner-style-large_dm.png" alt="" width="375" /> |
 
 ## With solid divider
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-solid-divider-with-padding_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-solid-divider-with-padding_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___with-solid-divider-with-padding_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___with-solid-divider-with-padding_dm.png" alt="" width="375" /> |
 
 ## With solid divider and without padding
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-solid-divider-without-padding_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card___with-solid-divider-without-padding_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card___with-solid-divider-without-padding_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card___with-solid-divider-without-padding_dm.png" alt="" width="375" /> |
 
 ## Card Wrapper
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card-wrapper___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-card-wrapper___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-card-wrapper___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-card-wrapper___default_dm.png" alt="" width="375" /> |
 
 ## Usage
 

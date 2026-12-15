@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Image gallery grid"
+---
+
 # Backpack-SwiftUI/ImageGalleryGrid
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKImageGalleryGrid.html)
@@ -11,7 +16,7 @@ You can use the grid with categories as BPKChips or Images, this style is set by
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_image-gallery-grid___images_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_image-gallery-grid___images_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_image-gallery-grid___images_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_image-gallery-grid___images_dm.png" alt="" width="375" /> |
 
 ```swift
 @State var selectedCategory: Int = 0
@@ -60,7 +65,7 @@ func image(_ name: String) -> some View {
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_image-gallery-grid___chips_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_image-gallery-grid___chips_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_image-gallery-grid___chips_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_image-gallery-grid___chips_dm.png" alt="" width="375" /> |
 
 ```swift
 @State var selectedCategory: Int = 0

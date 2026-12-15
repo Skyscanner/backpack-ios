@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Appearance"
+---
+
 # Backpack/Appearance
 
 ## Usage

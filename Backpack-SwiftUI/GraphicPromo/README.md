@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Graphic promotion"
+---
+
 # Backpack-SwiftUI/GraphicPromo
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKGraphicPromo.html)
@@ -7,19 +12,19 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_graphic-promo___top-aligned_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_graphic-promo___top-aligned_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_graphic-promo___top-aligned_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_graphic-promo___top-aligned_dm.png" alt="" width="375" /> |
 
 ## Bottom aligned
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_graphic-promo___bottom-aligned_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_graphic-promo___bottom-aligned_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_graphic-promo___bottom-aligned_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_graphic-promo___bottom-aligned_dm.png" alt="" width="375" /> |
 
 ## Bottom aligned - Sponsored
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_graphic-promo___bottom-aligned-sponsored_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_graphic-promo___bottom-aligned-sponsored_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_graphic-promo___bottom-aligned-sponsored_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_graphic-promo___bottom-aligned-sponsored_dm.png" alt="" width="375" /> |
 
 # Usage
 

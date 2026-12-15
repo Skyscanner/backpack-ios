@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Navigation bar"
+---
+
 # Backpack-SwiftUI/NavigationView
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKNavigationView.html)
@@ -7,19 +12,19 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navbar___default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navbar___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_navbar___default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_navbar___default_dm.png" alt="" width="375" /> |
  
 ## Transparent
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navbar___transparent_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navbar___transparent_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_navbar___transparent_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_navbar___transparent_dm.png" alt="" width="375" /> |
  
 ## Surface Contrast
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navbar___surfaceContrast_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_navbar___surfaceContrast_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_navbar___surfaceContrast_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_navbar___surfaceContrast_dm.png" alt="" width="375" /> |
  
 ## Usage
 

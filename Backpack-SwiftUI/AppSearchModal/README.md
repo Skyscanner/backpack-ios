@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "App Search Modal"
+---
+
 # AppSearchModal
 
 [![API reference](https://img.shields.io/badge/API%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKAppSearchModal.html)
@@ -7,21 +12,21 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_app-search-modal___content_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_app-search-modal___content_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_app-search-modal___content_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_app-search-modal___content_dm.png" alt="" width="375" /> |
 
 
 ## Loading
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_app-search-modal___loading_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_app-search-modal___loading_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_app-search-modal___loading_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_app-search-modal___loading_dm.png" alt="" width="375" /> |
 
 
 ## Error
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_app-search-modal___error_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_app-search-modal___error_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_app-search-modal___error_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_app-search-modal___error_dm.png" alt="" width="375" /> |
 
 ## Usage
 

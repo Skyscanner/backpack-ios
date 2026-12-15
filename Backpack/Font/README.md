@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Font"
+---
+
 # Backpack Font tokens
 
 ## Usage

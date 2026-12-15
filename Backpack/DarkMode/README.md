@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "DarkMode"
+---
+
 # Backpack/DarkMode
 
 ## Usage

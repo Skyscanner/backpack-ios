@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Shadow"
+---
+
 # Backpack/Shadow
 
 ## Usage

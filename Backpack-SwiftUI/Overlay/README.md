@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Overlay"
+---
+
 # Backpack-SwiftUI/Overlay
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Enums/BPKOverlayType.html)
@@ -9,7 +14,7 @@ Requires a level to be set.
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___solid_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___solid_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_overlay___solid_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_overlay___solid_dm.png" alt="" width="375" /> |
 
 ```swift
 Image("image")
@@ -35,25 +40,25 @@ Image("image")
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___top_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___top_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_overlay___top_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_overlay___top_dm.png" alt="" width="375" /> |
 
 ### Bottom
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___bottom_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___bottom_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_overlay___bottom_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_overlay___bottom_dm.png" alt="" width="375" /> |
 
 ### Leading
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___leading_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___leading_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_overlay___leading_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_overlay___leading_dm.png" alt="" width="375" /> |
 
 ### Trailing
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___trailing_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___trailing_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_overlay___trailing_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_overlay___trailing_dm.png" alt="" width="375" /> |
 
 ## Vignette
 
@@ -67,7 +72,7 @@ Image("image")
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___vignette_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_overlay___vignette_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_overlay___vignette_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_overlay___vignette_dm.png" alt="" width="375" /> |
 
 ## Usage
 

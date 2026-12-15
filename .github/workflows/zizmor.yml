@@ -29,7 +29,9 @@ jobs:
             .github/workflows/_build-docs.yml
             .github/workflows/_spm-build.yml
             .github/workflows/_test.yml
+            .github/workflows/docs-lint.yml
             .github/workflows/label-check.yml
             .github/workflows/main.yml
             .github/workflows/pr.yml
             .github/workflows/snapshot.yml
+            .github/workflows/supernova-destinations.yml

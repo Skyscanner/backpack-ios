@@ -1,0 +1,51 @@
+name: Check Supernova destinations
+
+on:
+  # Credentialed follow-up: default-branch code only, no PR artifacts or caches.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: ['Lint component documentation']
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  CheckDestinations:
+    timeout-minutes: 10
+    concurrency:
+      group: supernova-pr-${{ github.event.workflow_run.pull_requests[0].number }}
+      cancel-in-progress: true
+    if: >-
+      github.repository == 'Skyscanner/backpack-ios' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number != null
+    runs-on: ubuntu-22.04
+    environment:
+      name: Pull Request
+      deployment: false
+    continue-on-error: true
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          registry-url: https://artifactory.skyscannertools.net/artifactory/api/npm/npm/
+          package-manager-cache: false
+      - name: Configure Artifactory dependency access
+        uses: Skyscanner/configure-artifactory-credentials@eca4a04b8834bad955b9f33cb1a4ad1a6393f268
+      - name: Warn about unavailable documentation destinations
+        run: >-
+          npm exec --yes --ignore-scripts --package=@skyscanner-internal/mobile-supernova-tools@1.0.2 --
+          mobile-supernova-tools check-pr
+          --source Backpack-SwiftUI=SwiftUI --source Backpack=UIKit
+          --asset-root Backpack-SwiftUI --asset-root Backpack --asset-root screenshots
+          --repository "$GITHUB_REPOSITORY" --pr "$PR_NUMBER" --head-sha "$PR_HEAD_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          SUPERNOVA_API_KEY: ${{ secrets.SUPERNOVA_API_KEY }}
+          SUPERNOVA_DESIGN_SYSTEM_ID: ${{ vars.SUPERNOVA_DESIGN_SYSTEM_ID }}

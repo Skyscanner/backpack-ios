@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Link"
+---
+
 # Backpack-SwiftUI/Link
 
 [![view on Github](https://img.shields.io/badge/Source%20code-GitHub-lightgrey)](https://github.com/Skyscanner/backpack-ios/tree/main/Backpack-SwiftUI/Link)

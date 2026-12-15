@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Dialog"
+---
+
 # Backpack-SwiftUI/Dialog
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKDialog.html)
@@ -7,31 +12,31 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___success_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___success_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_dialog___success_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_dialog___success_dm.png" alt="" width="375" /> |
  
 ## Warning
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___warning_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___warning_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_dialog___warning_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_dialog___warning_dm.png" alt="" width="375" /> |
 
 ## Destructive
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___destructive_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___destructive_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_dialog___destructive_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_dialog___destructive_dm.png" alt="" width="375" /> |
 
 ## Image
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___image_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___image_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_dialog___image_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_dialog___image_dm.png" alt="" width="375" /> |
 
 ## Flare
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___flare_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_dialog___flare_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_dialog___flare_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_dialog___flare_dm.png" alt="" width="375" /> |
 
 ## Usage
 

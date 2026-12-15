@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Card list"
+---
+
 # Card List
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKCardList.html)
@@ -7,7 +12,7 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___rail-3-elements_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___rail-3-elements_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___rail-3-elements_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-list___rail-3-elements_dm.png" alt="" width="375" /> |
 
 ### Single item rail
 
@@ -15,7 +20,7 @@ When the rail layout receives only one element it expands to fill the full avail
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___rail-1-element_lm.png" alt="Single rail element light" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___rail-1-element_dm.png" alt="Single rail element dark" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___rail-1-element_lm.png" alt="Single rail element light" width="375" /> | <img src="../../screenshots/iPhone-swiftui_card-list___rail-1-element_dm.png" alt="Single rail element dark" width="375" /> |
 
 Usage example:
 
@@ -34,31 +39,31 @@ BPKCardList(
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___rail-12-elements-with-section-header-button_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___rail-12-elements-with-section-header-button_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___rail-12-elements-with-section-header-button_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-list___rail-12-elements-with-section-header-button_dm.png" alt="" width="375" /> |
 
 ## Stack
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-3-to-12-elements_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-3-to-12-elements_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___stack-3-to-12-elements_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-list___stack-3-to-12-elements_dm.png" alt="" width="375" /> |
 
 ## Stack with expand accessory
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-accessory-expand_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-accessory-expand_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___stack-accessory-expand_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-list___stack-accessory-expand_dm.png" alt="" width="375" /> |
 
 ## Stack with button accessory
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-accessory-button_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-accessory-button_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___stack-accessory-button_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-list___stack-accessory-button_dm.png" alt="" width="375" /> |
 
 ## Stack with expand accessory and section header button
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-accessory-expand-with-section-header-button_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_card-list___stack-accessory-expand-with-section-header-button_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_card-list___stack-accessory-expand-with-section-header-button_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-swiftui_card-list___stack-accessory-expand-with-section-header-button_dm.png" alt="" width="375" /> |
 
 
 

@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Icon Bullet"
+---
+
 # IconBullet
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Structs/BPKIconBullet.html)
@@ -9,7 +14,7 @@ Icon Bullet renders a single icon inside a filled circular container, in one of 
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_icon-bullet___default_lm.png" alt="" width="375" /> | <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-swiftui_icon-bullet___default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-swiftui_icon-bullet___default_lm.png" alt="" width="375" /> | <img src="../../screenshots/iPhone-swiftui_icon-bullet___default_dm.png" alt="" width="375" /> |
 
 ## Usage
 

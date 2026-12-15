@@ -1,3 +1,8 @@
+---
+supernova:
+  page: "Carousel card"
+---
+
 # Backpack/CarouselCard
 
 [![class reference](https://img.shields.io/badge/Class%20reference-iOS-blue)](https://backpack.github.io/ios/versions/latest/swiftui/Classes/BPKCarouselCard.html)
@@ -7,7 +12,7 @@
 
 | Day | Night |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-carousel-card__default_lm.png" alt="" width="375" /> |<img src="https://raw.githubusercontent.com/Skyscanner/backpack-ios/main/screenshots/iPhone-carousel-card__default_dm.png" alt="" width="375" /> |
+| <img src="../../screenshots/iPhone-carousel-card__default_lm.png" alt="" width="375" /> |<img src="../../screenshots/iPhone-carousel-card__default_dm.png" alt="" width="375" /> |
 
 ## Usage
 
