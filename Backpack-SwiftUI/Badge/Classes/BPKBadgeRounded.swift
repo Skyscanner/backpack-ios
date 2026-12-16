@@ -27,27 +27,21 @@ import Backpack_Common
 /// This is a separate design from `BPKBadge`, it does not share its styles, padding or
 /// interactive affordance.
 public struct BPKBadgeRounded: View {
-    private static let iconContainerDimension: CGFloat = 24
-
     private let text: String
     private let icon: BPKIcon?
     private var style: BPKBadgeRounded.Style = .inverse
-
-    @ScaledMetric private var scaledIconContainerDimension: CGFloat = BPKBadgeRounded.iconContainerDimension
 
     public init(_ text: String, icon: BPKIcon? = nil) {
         self.text = text
         self.icon = icon
     }
 
-    private var iconContainerDimension: CGFloat {
-        BPKFont.enableDynamicType ? scaledIconContainerDimension : Self.iconContainerDimension
-    }
-
     public var body: some View {
         HStack(spacing: .md) {
             if let icon {
-                iconView(icon)
+                BPKIconBullet(icon)
+                    .iconBulletStyle(style.iconBulletStyle())
+                    .iconBulletSize(.small)
             }
             BPKText(text, style: .bodyDefault)
                 .foregroundColor(style.foregroundColor())
@@ -74,15 +68,6 @@ public struct BPKBadgeRounded: View {
         var result = self
         result.style = style
         return result
-    }
-
-    private func iconView(_ icon: BPKIcon) -> some View {
-        BPKIconView(icon, size: .small)
-            .overrideDimension(iconContainerDimension / 2)
-            .foregroundColor(style.iconColor())
-            .frame(width: iconContainerDimension, height: iconContainerDimension)
-            .background(style.iconContainerColor())
-            .clipShape(Circle())
     }
 }
 

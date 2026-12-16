@@ -50,9 +50,9 @@ struct BadgeExampleVIew: View {
     }
 
     private var roundedBadgesSection: some View {
-        VStack(alignment: .leading, spacing: BPKSpacing.md.value) {
+        VStack(alignment: .center, spacing: .md) {
             ForEach([BPKBadgeRounded.Style.inverse, .loyalty], id: \.self) { style in
-                HStack(spacing: BPKSpacing.md.value) {
+                HStack(spacing: .md) {
                     BPKBadgeRounded("£80")
                         .badgeRoundedStyle(style)
                     BPKBadgeRounded("£80", icon: .trendDown)
@@ -60,8 +60,9 @@ struct BadgeExampleVIew: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
+        .padding(.md)
+        .frame(maxWidth: .infinity, alignment: .center)
+        .background(.corePrimaryColor)
     }
 
     private func makeBadgeRow(

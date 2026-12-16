@@ -22,9 +22,9 @@ internal extension BPKIconBullet.Size {
     /// so this only selects which asset (16pt `.small` or 24pt `.large`) it is scaled from.
     var iconAssetSize: BPKIcon.Size {
         switch self {
-        case .xsmall, .small:
+        case .xsmall, .small, .medium:
             return .small
-        case .medium, .large:
+        case .large:
             return .large
         }
     }

@@ -27,6 +27,8 @@ internal extension BPKIconBullet.Style {
             return BPKColor.statusLoyaltySpotColor
         case .strong:
             return BPKColor.corePrimaryColor
+        case .default:
+            return BPKColor.surfaceDefaultColor
         }
     }
 
@@ -38,6 +40,8 @@ internal extension BPKIconBullet.Style {
             return BPKColor.textOnLightColor
         case .strong:
             return BPKColor.textOnDarkColor
+        case .default:
+            return BPKColor.textPrimaryColor
         }
     }
 }

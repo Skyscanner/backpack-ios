@@ -22,18 +22,19 @@ import Backpack_SwiftUI
 
 struct IconBulletExampleView: View {
     
-    let styles: [BPKIconBullet.Style] = [.loyalty, .strong, .brand]
+    let styles: [BPKIconBullet.Style] = [.loyalty, .strong, .brand, .default]
     let sizes: [BPKIconBullet.Size] = [.xsmall, .small, .medium, .large]
     var body: some View {
-        VStack(spacing: 16) {
-            ForEach(sizes, id: \.self) { size in
-                HStack(spacing: 8) {
-                    ForEach(self.styles, id: \.self) { style in
+        VStack(spacing: .base) {
+            ForEach(styles, id: \.self) { style in
+                HStack(spacing: .md) {
+                    ForEach(self.sizes, id: \.self) { size in
                         BPKIconBullet(.trendDown)
                             .iconBulletStyle(style)
                             .iconBulletSize(size)
                     }
-                }
+                }.padding(.md)
+                    .background(style == .default ? Color(.overlayColor) : Color.clear)
             }
         }
     }

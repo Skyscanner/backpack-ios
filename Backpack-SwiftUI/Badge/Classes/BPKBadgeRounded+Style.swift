@@ -37,21 +37,12 @@ internal extension BPKBadgeRounded.Style {
         }
     }
 
-    func iconContainerColor() -> BPKColor {
+    func iconBulletStyle() -> BPKIconBullet.Style {
         switch self {
         case .inverse:
-            return BPKColor.badgeBackgroundLoyaltyColor
+            return .loyalty
         case .loyalty:
-            return BPKColor.surfaceDefaultColor
-        }
-    }
-
-    func iconColor() -> BPKColor {
-        switch self {
-        case .inverse:
-            return BPKColor.textOnLightColor
-        case .loyalty:
-            return BPKColor.textPrimaryColor
+            return .default
         }
     }
 }
