@@ -25,15 +25,19 @@ class BPKIconBulletTests: XCTestCase {
         (.loyalty, .xsmall),
         (.brand, .xsmall),
         (.strong, .xsmall),
+        (.default, .xsmall),
         (.loyalty, .small),
         (.brand, .small),
         (.strong, .small),
+        (.default, .small),
         (.loyalty, .medium),
         (.brand, .medium),
         (.strong, .medium),
+        (.default, .medium),
         (.loyalty, .large),
         (.brand, .large),
-        (.strong, .large)
+        (.strong, .large),
+        (.default, .large)
         ]
     
     private func testView() -> some View {
@@ -45,6 +49,7 @@ class BPKIconBulletTests: XCTestCase {
                     .padding(4)
             }
         }
+        .background(BPKColor.canvasContrastColor)
     }
     
     func test_allIconBullets() {

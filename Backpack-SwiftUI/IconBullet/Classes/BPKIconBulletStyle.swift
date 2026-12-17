@@ -18,6 +18,6 @@
 
 extension BPKIconBullet {
     public enum Style {
-        case loyalty, strong, brand
+        case loyalty, strong, brand, `default`
     }
 }

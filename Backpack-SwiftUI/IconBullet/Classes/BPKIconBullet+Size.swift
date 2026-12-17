@@ -18,11 +18,11 @@
 
 internal extension BPKIconBullet.Size {
 
-    var iconSize: BPKIcon.Size? {
+    /// The icon asset set to draw. The icon is always rendered at half the container size,
+    /// so this only selects which asset (16pt `.small` or 24pt `.large`) it is scaled from.
+    var iconAssetSize: BPKIcon.Size {
         switch self {
-        case .xsmall, .small:
-            return nil
-        case .medium:
+        case .xsmall, .small, .medium:
             return .small
         case .large:
             return .large
