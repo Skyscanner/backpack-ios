@@ -145,6 +145,7 @@ public final class BPKVideoPlayerController: ObservableObject {
     private var bytesTransferredBeforeCurrentItem: Int64 = 0
     private var hasLoadedInitialItem = false
     private var hasExplicitPauseRequest = false
+    private var wasPlayingBeforeBackground = false
 
     private var playerLooper: AVPlayerLooper?
     private var mutedObservation: NSKeyValueObservation?
@@ -231,7 +232,7 @@ public final class BPKVideoPlayerController: ObservableObject {
             notificationCenter.removeObserver(accessLogToken)
         }
         loadTimeoutTask?.cancel()
-        lifecycleTokens.forEach { NotificationCenter.default.removeObserver($0) }
+        lifecycleTokens.forEach { notificationCenter.removeObserver($0) }
     }
 
     // MARK: - Public controls
@@ -247,11 +248,7 @@ public final class BPKVideoPlayerController: ObservableObject {
 
     public func pause() {
         hasExplicitPauseRequest = true
-        isLoopItemTransitioning = false
-        player.pause()
-        if state.isActive {
-            transition(to: .paused)
-        }
+        pausePlayer()
     }
 
     public func toggle() {
@@ -299,6 +296,14 @@ public final class BPKVideoPlayerController: ObservableObject {
     }
 
     // MARK: - Private
+
+    private func pausePlayer() {
+        isLoopItemTransitioning = false
+        player.pause()
+        if state.isActive {
+            transition(to: .paused)
+        }
+    }
 
     private func observePlayer() {
         startProgressObserving()
@@ -546,25 +551,44 @@ public final class BPKVideoPlayerController: ObservableObject {
     }
 
     private func observeLifecycle() {
-        // Pause on background, resume on foreground — no flag needed, just react
+        // Pause on background, and on foreground resume only a player that was playing when it
+        // went to the background. Anything the app or user paused, or that never started, stays put.
         lifecycleTokens = [
-            NotificationCenter.default.addObserver(
+            notificationCenter.addObserver(
                 forName: UIScene.didEnterBackgroundNotification,
                 object: nil, queue: .main
-            ) { [weak self] _ in self?.pause() },
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.handleDidEnterBackground() }
+            },
 
-            NotificationCenter.default.addObserver(
+            notificationCenter.addObserver(
                 forName: UIScene.didActivateNotification,
                 object: nil, queue: .main
-            ) { [weak self] _ in self?.play() },
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.handleDidActivate() }
+            },
 
-            NotificationCenter.default.addObserver(
+            notificationCenter.addObserver(
                 forName: UIAccessibility.reduceMotionStatusDidChangeNotification,
                 object: nil, queue: .main
             ) { [weak self] _ in
                 if UIAccessibility.isReduceMotionEnabled { self?.pause() }
             }
         ]
+    }
+
+    private func handleDidEnterBackground() {
+        // Sticky until activation: with several scenes this can fire again while already paused.
+        if state.isActive {
+            wasPlayingBeforeBackground = true
+        }
+        pausePlayer()
+    }
+
+    private func handleDidActivate() {
+        guard wasPlayingBeforeBackground else { return }
+        wasPlayingBeforeBackground = false
+        play()
     }
 
     // MARK: - Test support
@@ -579,6 +603,14 @@ public final class BPKVideoPlayerController: ObservableObject {
 
     var testOnly_isLoopItemTransitioning: Bool {
         isLoopItemTransitioning
+    }
+
+    var testOnly_wasPlayingBeforeBackground: Bool {
+        wasPlayingBeforeBackground
+    }
+
+    var testOnly_hasExplicitPauseRequest: Bool {
+        hasExplicitPauseRequest
     }
 
     var testOnly_hasLoadedInitialItem: Bool {
