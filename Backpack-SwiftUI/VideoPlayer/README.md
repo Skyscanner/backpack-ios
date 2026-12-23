@@ -248,7 +248,7 @@ BPKVideoPlayer(url: videoURL, autoPlay: false) { controller in
 
 ## Audio behaviour
 
-The player defaults to `AVAudioSession.ambient` with `.mixWithOthers`, so it respects the Ring/Silent switch and does not interrupt the user's background music. Playback automatically pauses when the app backgrounds and resumes on foreground.
+The player defaults to `AVAudioSession.ambient` with `.mixWithOthers`, so it respects the Ring/Silent switch and does not interrupt the user's background music. Playback automatically pauses when the app backgrounds and resumes on foreground only if the player was playing when the app went to the background. A player that was paused (by your app or the user) or never started, such as one created with `autoPlay: false`, stays as it was.
 
 For content whose audio should play through Silent mode, opt in to the playback policy. It continues to mix with background audio:
 
