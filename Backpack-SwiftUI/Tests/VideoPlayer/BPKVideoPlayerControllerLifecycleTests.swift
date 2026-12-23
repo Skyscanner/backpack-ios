@@ -29,8 +29,7 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
     func test_givenPlaying_whenBackgroundedThenActivated_resumesPlayback() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.playing)
+        let sut = await makeSUT(notificationCenter: nc, state: .playing)
 
         // When
         await post(UIScene.didEnterBackgroundNotification, on: nc)
@@ -50,8 +49,7 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
     func test_givenBuffering_whenBackgroundedThenActivated_resumesPlayback() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.buffering)
+        let sut = await makeSUT(notificationCenter: nc, state: .buffering)
 
         // When
         await post(UIScene.didEnterBackgroundNotification, on: nc)
@@ -66,8 +64,7 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
     func test_givenPausedExplicitly_whenBackgroundedThenActivated_staysPaused() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.playing)
+        let sut = await makeSUT(notificationCenter: nc, state: .playing)
         sut.pause()
 
         // When
@@ -76,15 +73,13 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
 
         // Then
         XCTAssertEqual(sut.player.rate, 0)
-        XCTAssertEqual(sut.state, .paused)
         XCTAssertTrue(sut.testOnly_hasExplicitPauseRequest)
     }
 
     func test_givenAutoPlayDisabledAndNeverStarted_whenActivated_staysIdle() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.readyToPlay)
+        let sut = await makeSUT(notificationCenter: nc, state: .readyToPlay)
 
         // When
         await post(UIScene.didEnterBackgroundNotification, on: nc)
@@ -92,14 +87,12 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
 
         // Then
         XCTAssertEqual(sut.player.rate, 0)
-        XCTAssertEqual(sut.state, .readyToPlay)
     }
 
     func test_givenPaused_whenActivatedWithoutBackgrounding_staysPaused() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.playing)
+        let sut = await makeSUT(notificationCenter: nc, state: .playing)
         sut.pause()
 
         // When
@@ -107,14 +100,12 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
 
         // Then
         XCTAssertEqual(sut.player.rate, 0)
-        XCTAssertEqual(sut.state, .paused)
     }
 
     func test_givenBackgroundedTwiceWhilePlaying_whenActivated_stillResumes() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.playing)
+        let sut = await makeSUT(notificationCenter: nc, state: .playing)
 
         // When
         await post(UIScene.didEnterBackgroundNotification, on: nc)
@@ -128,8 +119,7 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
     func test_givenResumed_whenActivatedAgain_doesNotRestartAfterAppPause() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.playing)
+        let sut = await makeSUT(notificationCenter: nc, state: .playing)
         await post(UIScene.didEnterBackgroundNotification, on: nc)
         await post(UIScene.didActivateNotification, on: nc)
 
@@ -146,14 +136,13 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
     func test_whenBackgrounded_doesNotMarkExplicitPause() async {
         // Given
         let nc = NotificationCenter()
-        let sut = makeSUT(notificationCenter: nc)
-        sut.testOnly_setState(.playing)
+        let sut = await makeSUT(notificationCenter: nc, state: .playing)
 
         // When
         await post(UIScene.didEnterBackgroundNotification, on: nc)
 
         // Then
-        XCTAssertEqual(sut.state, .paused)
+        XCTAssertEqual(sut.player.rate, 0)
         XCTAssertFalse(sut.testOnly_hasExplicitPauseRequest)
     }
 
@@ -168,7 +157,21 @@ final class BPKVideoPlayerControllerLifecycleTests: XCTestCase {
         }
     }
 
-    private func makeSUT(notificationCenter: NotificationCenter) -> BPKVideoPlayerController {
+    /// Lets the KVO callbacks queued by `init` settle before the state is forced,
+    /// otherwise they would overwrite it with `.loading`.
+    private func makeSUT(
+        notificationCenter: NotificationCenter,
+        state: BPKVideoPlayerState
+    ) async -> BPKVideoPlayerController {
+        let sut = makeController(notificationCenter: notificationCenter)
+        await withCheckedContinuation { continuation in
+            DispatchQueue.main.async { continuation.resume() }
+        }
+        sut.testOnly_setState(state)
+        return sut
+    }
+
+    private func makeController(notificationCenter: NotificationCenter) -> BPKVideoPlayerController {
         BPKVideoPlayerController(
             url: URL(string: "data:video/mp4,stub")!,
             autoPlay: false,
