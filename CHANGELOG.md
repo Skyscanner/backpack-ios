@@ -13,7 +13,7 @@
 - SwiftUI: experimental switch help keeps the native switch mounted during sheet dismissal.
 - SwiftUI: experimental switch help fits its text and scrolls when longer content needs more room.
 - SwiftUI: `BPKVideoPlayerController` only resumes on scene activation if it was playing when the app
-  went to the background. Paused players and `autoPlay: false` players are no longer started.
+  went to the background.
 
 **Breaking:**
 
