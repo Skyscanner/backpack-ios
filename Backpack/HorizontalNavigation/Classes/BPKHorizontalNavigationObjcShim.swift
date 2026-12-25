@@ -66,7 +66,7 @@ public class BPKHorizontalNavigationOptionObjc: NSObject, BPKHorizontalNavigatio
 
     /**
      * A tag representing the option, can be used to distinguish options from
-     * eachother.
+     * each other.
      */
     public let tag: Int
 
@@ -236,12 +236,12 @@ public class BPKHorizontalNavigationObjc: UIView {
 
     @available(*, unavailable)
     override init(frame: CGRect) {
-        fatalError("\(#function) has not been implemented use init(options:selectedItemIndex:)")
+        fatalError("\(#function) has not been implemented, use init(options:selectedItemIndex:)")
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) {
-        fatalError("\(#function) has not been implemented use init(options:selectedItemIndex:)")
+        fatalError("\(#function) has not been implemented, use init(options:selectedItemIndex:)")
     }
 }
 
