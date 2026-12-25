@@ -425,12 +425,12 @@ public class BPKHorizontalNavigation<Size: BPKHorizontalNavigationSize>: UIContr
 
     @available(*, unavailable)
     override init(frame: CGRect) {
-        fatalError("\(#function) has not been implemented use init(options:selectedItemIndex:)")
+        fatalError("\(#function) has not been implemented, use init(options:selectedItemIndex:)")
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) {
-        fatalError("\(#function) has not been implemented use init(options:selectedItemIndex:)")
+        fatalError("\(#function) has not been implemented, use init(options:selectedItemIndex:)")
     }
     // swiftlint:disable:next file_length
 }

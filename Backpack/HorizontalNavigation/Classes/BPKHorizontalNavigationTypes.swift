@@ -72,7 +72,7 @@ public protocol BPKHorizontalNavigationOption: Equatable {
 
     /**
      * A tag representing the option, can be used to distinguish options from
-     * eachother.
+     * each other.
      */
     var tag: Int { get }
 
